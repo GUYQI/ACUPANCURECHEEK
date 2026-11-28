@@ -12,3 +12,8 @@ https://claude.ai/artifact/4CqVXSMg554mNuS3ERfoNH – the full atlas published a
 
 To update the Claude edition after changing the site: run the build, then republish `<outDir>/index.html` with the
 other files of `<outDir>` to the same URL (capabilities `{sample: {}}`).
+
+## Cache busting on GitHub Pages
+
+`index.html` loads its CSS and scripts with `?v=<date>` so phones don't mix a new page with old cached files.
+When a CSS or JS file changes, bump that value on all of its links (one `sed` over `index.html`). The build drops it.

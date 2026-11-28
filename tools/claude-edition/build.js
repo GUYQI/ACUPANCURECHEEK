@@ -13,8 +13,11 @@ let body = src.slice(src.indexOf("<body>") + 6, src.lastIndexOf("</body>"));
 const keep = head.split("\n").filter((l) => /<link (rel="preconnect"|href="https:\/\/fonts|rel="stylesheet")/.test(l)).join("\n");
 // YouTube thumbnails are blocked inside claude.ai; the cards still link to the videos.
 body = body.replace(/<img src="https:\/\/i\.ytimg\.com[^>]*>/g, "");
+// the artifact serves files by path; drop the cache-busting query strings the site uses
+body = body.replace(/((?:src|href)="(?:css|js|data)\/[^"?]+)\?v=[^"]*"/g, '$1"');
+const keepNoV = (h) => h.replace(/(href="css\/app\.css)\?v=[^"]*"/, '$1"');
 const page = `<title>אטלס דיקור הלחי</title>
-${keep}
+${keepNoV(keep)}
 <script>document.documentElement.lang = "he"; document.documentElement.dir = "rtl";</script>
 ${body}`;
 fs.rmSync(out, { recursive: true, force: true });
