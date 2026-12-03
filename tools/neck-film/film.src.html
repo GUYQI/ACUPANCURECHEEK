@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דיקור הלחי וכאב צוואר</title>
+<style>
+@font-face{font-family:Heebo;font-weight:400;src:url(data:font/woff2;base64,__F400__) format("woff2")}
+@font-face{font-family:Heebo;font-weight:700;src:url(data:font/woff2;base64,__F700__) format("woff2")}
+@font-face{font-family:Heebo;font-weight:900;src:url(data:font/woff2;base64,__F900__) format("woff2")}
+:root{--bg:#050f14;--ink:#f3fbfc;--soft:#bfe3ea;--teal:#5fe0e8;--red:#ff4d4d}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,sans-serif}
+body{display:grid;place-items:center;min-height:100vh;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);transform-origin:top left}
+#stage svg{position:absolute;inset:0;width:1080px;height:1920px}
+.cap{position:absolute;left:70px;right:70px;top:250px;text-align:center;opacity:0;will-change:opacity,transform}
+.cap .box{display:inline-block;padding:26px 44px 30px;border-radius:40px;background:rgba(4,16,22,.62);box-shadow:0 0 0 1.5px rgba(95,224,232,.18) inset}
+.cap .big{font-weight:900;font-size:84px;line-height:1.08;letter-spacing:-.5px}
+.cap .sub{font-weight:700;font-size:46px;line-height:1.25;color:var(--soft);margin-top:12px}
+.cap .small{font-weight:400;font-size:29px;line-height:1.3;color:#8fb9c2;margin-top:14px}
+.cap .hl{color:var(--teal)}
+.cap .hr{color:#ff7a6b}
+#end{position:absolute;left:60px;right:60px;top:230px;text-align:center;opacity:0}
+#end .t1{font-weight:900;font-size:116px;line-height:1;letter-spacing:-1px}
+#end .t2{font-weight:700;font-size:46px;color:var(--soft);margin-top:22px}
+#end .t3{display:inline-block;font-weight:700;font-size:42px;margin-top:40px;padding:18px 40px;border-radius:999px;background:var(--teal);color:#04222a}
+#end .t4{font-weight:400;font-size:28px;color:#8fb9c2;margin-top:30px;line-height:1.35}
+#inset-title{position:absolute;font-weight:700;font-size:34px;color:var(--ink);opacity:0;text-align:center;width:380px}
+.lbl{font-family:Heebo,sans-serif;font-weight:700;paint-order:stroke;stroke:#061218;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="58%" r="60%">
+      <stop offset="0" stop-color="#0f3341"/><stop offset=".55" stop-color="#08202a"/><stop offset="1" stop-color="#050f14"/>
+    </radialGradient>
+    <radialGradient id="vign" cx="50%" cy="50%" r="72%">
+      <stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+    <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fe0e8" stop-opacity=".22"/><stop offset=".5" stop-color="#3fb6d0" stop-opacity=".12"/><stop offset="1" stop-color="#2a8fb0" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="bodyStroke" gradientUnits="userSpaceOnUse" x1="0" y1="600" x2="0" y2="820">
+      <stop offset="0" stop-color="#7ff0f6" stop-opacity="0"/><stop offset="1" stop-color="#7ff0f6" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="fadeDown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="neckMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="828">
+      <rect x="0" y="0" width="1000" height="828" fill="#fff"/>
+      <ellipse cx="585" cy="735" rx="190" ry="78" fill="url(#neckFade)"/>
+    </mask>
+    <radialGradient id="neckFade"><stop offset=".35" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="painGrad">
+      <stop offset="0" stop-color="#ff5a4a" stop-opacity=".95"/><stop offset=".45" stop-color="#ff3b3b" stop-opacity=".45"/><stop offset="1" stop-color="#ff2a2a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="calmGrad">
+      <stop offset="0" stop-color="#7bffd9" stop-opacity=".85"/><stop offset=".5" stop-color="#3fe0c0" stop-opacity=".3"/><stop offset="1" stop-color="#3fe0c0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="brainGrad">
+      <stop offset="0" stop-color="#b9f6ff" stop-opacity=".95"/><stop offset=".5" stop-color="#5fd3f0" stop-opacity=".35"/><stop offset="1" stop-color="#5fd3f0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pointGrad">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".35" stop-color="#7ff0f6" stop-opacity=".8"/><stop offset="1" stop-color="#7ff0f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a959c"/><stop offset=".45" stop-color="#f4f8fa"/><stop offset="1" stop-color="#6d777e"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a5a2b"/><stop offset=".45" stop-color="#f1c27d"/><stop offset="1" stop-color="#7a4a20"/>
+    </linearGradient>
+    <filter id="holo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".05 .10 .02 0 0  .22 .52 .10 0 .03  .26 .56 .12 0 .06  0 0 0 1 0"/>
+    </filter>
+    <filter id="skin" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1.10 0 0 0 .03  0 .93 0 0 .0  0 0 .82 0 0  0 0 0 1 0"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="mapGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glowS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="glowPx" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <clipPath id="skinClip"><polygon id="skinClipPoly" points="0,0"/></clipPath>
+    <clipPath id="insetClip"><circle cx="0" cy="0" r="190"/></clipPath>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#9ff" opacity=".05"/></pattern>
+    <pattern id="fibers" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <rect width="26" height="26" fill="#b4443e"/><rect y="0" width="26" height="3" fill="#8e2f2c"/><rect y="13" width="26" height="1.5" fill="#cf5a50"/>
+    </pattern>
+    <pattern id="fatPat" width="30" height="22" patternUnits="userSpaceOnUse">
+      <rect width="30" height="22" fill="#f1d48a"/><circle cx="8" cy="11" r="7" fill="#f7e2a8" stroke="#d9b45e" stroke-width="1.2"/><circle cx="23" cy="6" r="6" fill="#f7e2a8" stroke="#d9b45e" stroke-width="1.2"/><circle cx="23" cy="18" r="5" fill="#f7e2a8" stroke="#d9b45e" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="bonePat" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#eee2c8"/><circle cx="5" cy="6" r="1.6" fill="#d4c29c"/><circle cx="13" cy="13" r="1.3" fill="#d4c29c"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#bgGlow)"/>
+  <g id="particles"></g>
+
+  <g id="world">
+    <!-- body hologram -->
+    <g id="bodyG">
+      <path id="bodyFillP" fill="url(#bodyFill)"/>
+      <path id="bodyGlowP" fill="none" stroke="#5fe0e8" stroke-width="14" opacity=".35" filter="url(#glow)"/>
+      <path id="bodyLineP" fill="none" stroke="url(#bodyStroke)" stroke-width="2.6" vector-effect="non-scaling-stroke"/>
+      <path id="armFillP" fill="#5fe0e8" fill-opacity=".10"/>
+      <path id="armLineP" fill="none" stroke="#7ff0f6" stroke-opacity=".75" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <g id="spineG"></g>
+      <path id="spinePath" fill="none" stroke="none"/>
+    </g>
+    <!-- pain / calm at neck -->
+    <g id="painG">
+      <ellipse cx="728" cy="770" rx="170" ry="190" fill="url(#painGrad)"/>
+      <ellipse cx="780" cy="930" rx="150" ry="110" fill="url(#painGrad)"/>
+      <g id="bolts" fill="none" stroke="#ff8a6b" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M842 690 l26 22 -18 10 30 26"/>
+        <path d="M884 820 l30 6 -12 16 36 4"/>
+        <path d="M842 958 l24 -6 -6 20 30 -8"/>
+      </g>
+    </g>
+    <g id="calmG" opacity="0">
+      <ellipse cx="728" cy="780" rx="190" ry="210" fill="url(#calmGrad)"/>
+      <ellipse cx="780" cy="930" rx="170" ry="120" fill="url(#calmGrad)"/>
+    </g>
+    <circle id="ripple1" cx="728" cy="800" r="10" fill="none" stroke="#7bffd9" stroke-width="3" vector-effect="non-scaling-stroke" opacity="0"/>
+    <circle id="ripple2" cx="728" cy="800" r="10" fill="none" stroke="#7bffd9" stroke-width="2" vector-effect="non-scaling-stroke" opacity="0"/>
+    <!-- neck turning ring -->
+    <g id="ringG" opacity="0">
+      <ellipse id="ringBase" cx="600" cy="700" rx="260" ry="62" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-dasharray="8 10"/>
+      <ellipse id="ringDash" cx="600" cy="700" rx="260" ry="62" fill="none" stroke-width="7" vector-effect="non-scaling-stroke" pathLength="1" stroke-linecap="round"/>
+    </g>
+    <!-- head -->
+    <g id="headG">
+      <g mask="url(#neckMask)">
+        <image id="headNat" href="__HEAD__" x="0" y="0" width="1000" height="828" filter="url(#skin)"/>
+        <image id="headHolo" href="__HEAD__" x="0" y="0" width="1000" height="828" filter="url(#holo)"/>
+      </g>
+      <ellipse id="brain" cx="600" cy="245" rx="215" ry="135" fill="url(#brainGrad)" opacity="0" transform="rotate(-8 600 245)"/>
+      <g id="brainLines" fill="none" stroke="#c9f7ff" stroke-width="1.6" vector-effect="non-scaling-stroke" opacity="0">
+        <path d="M430 250 q40 -60 100 -40 q50 -50 110 -10 q60 -30 100 30"/>
+        <path d="M450 300 q50 -30 90 0 q50 -40 100 0 q50 -20 90 20"/>
+        <path d="M500 190 q40 -30 80 -10 q40 -20 80 10"/>
+      </g>
+      <!-- cheek map -->
+      <g id="mapG" opacity="0">
+        <path id="mapSpine" fill="none" stroke="#8ff4fa" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" pathLength="1" filter="url(#mapGlow)"/>
+        <path id="mapArm" fill="none" stroke="#8ff4fa" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" pathLength="1" filter="url(#mapGlow)"/>
+        <path id="mapLeg" fill="none" stroke="#8ff4fa" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" pathLength="1" filter="url(#mapGlow)"/>
+        <circle id="mapHead" cx="551" cy="330" r="17" fill="#7ff0f6" fill-opacity=".18" stroke="#8ff4fa" stroke-width="5" vector-effect="non-scaling-stroke" pathLength="1"/>
+        <g id="mapDots"></g>
+        <g id="mapLabels" font-size="18" text-anchor="middle" fill="#e9fdff" stroke-width="3.2"></g>
+      </g>
+      <!-- CA-5 marker -->
+      <g id="ca5G" opacity="0">
+        <circle cx="621" cy="390" r="26" fill="url(#pointGrad)"/>
+        <circle id="ca5Ring" cx="621" cy="390" r="12" fill="none" stroke="#bff8ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+        <circle cx="621" cy="390" r="3.4" fill="#fff"/>
+      </g>
+      <!-- link cheek point -> neck -->
+      <path id="linkArc" d="M621 390 C 860 430 900 640 742 772" fill="none" stroke="#7ff0f6" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-dasharray="10 12" stroke-linecap="round" opacity="0"/>
+      <path id="linkHead" d="M742 772 l6 -26 M742 772 l-25 -9" fill="none" stroke="#7ff0f6" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity="0"/>
+      <!-- nerve signal -->
+      <path id="sigTrailA" d="M621 390 C 640 330 620 290 600 250" fill="none" stroke="#9ff3ff" stroke-width="3" vector-effect="non-scaling-stroke" pathLength="1" opacity="0"/>
+      <path id="sigTrailB" d="M600 250 C 660 320 690 420 696 520 L 706 650 C 712 740 728 800 740 860" fill="none" stroke="#9ff3ff" stroke-width="3" vector-effect="non-scaling-stroke" pathLength="1" opacity="0"/>
+      <path id="sigA" d="M621 390 C 640 330 620 290 600 250" fill="none" stroke="#fff" stroke-width="9" vector-effect="non-scaling-stroke" pathLength="1" stroke-linecap="round" filter="url(#glowS)" opacity="0"/>
+      <path id="sigB" d="M600 250 C 660 320 690 420 696 520 L 706 650 C 712 740 728 800 740 860" fill="none" stroke="#fff" stroke-width="9" vector-effect="non-scaling-stroke" pathLength="1" stroke-linecap="round" filter="url(#glowS)" opacity="0"/>
+      <!-- needle -->
+      <circle id="dimple" cx="621" cy="390" r="6" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" opacity="0"/>
+      <g clip-path="url(#skinClip)"><g id="needleG" opacity="0"></g></g>
+    </g>
+  </g>
+
+  <rect width="1080" height="1920" fill="url(#scan)"/>
+  <rect width="1080" height="1920" fill="url(#vign)"/>
+
+  <!-- inset cutaway (screen space) -->
+  <line id="insetLink" stroke="#bff8ff" stroke-width="2.5" stroke-dasharray="6 8" opacity="0"/>
+  <g id="insetG" opacity="0">
+    <circle r="204" fill="#5fe0e8" opacity=".25" filter="url(#glowPx)"/>
+    <g clip-path="url(#insetClip)">
+      <rect x="-200" y="-200" width="400" height="400" fill="#0b1c24"/>
+      <rect x="-200" y="-112" width="400" height="18" fill="#efc2ad"/>
+      <rect x="-200" y="-94" width="400" height="46" fill="#dd9f8b"/>
+      <rect x="-200" y="-48" width="400" height="40" fill="url(#fatPat)"/>
+      <rect x="-200" y="-8" width="400" height="6" fill="#f5efe4"/>
+      <rect x="-200" y="-2" width="400" height="112" fill="url(#fibers)"/>
+      <rect x="-200" y="110" width="400" height="5" fill="#f8f1e0"/>
+      <rect x="-200" y="115" width="400" height="90" fill="url(#bonePat)"/>
+      <circle cx="108" cy="-70" r="10" fill="#c9303a" stroke="#7d1a22" stroke-width="2"/><circle cx="105" cy="-73" r="3" fill="#ff8a8a"/>
+      <circle cx="136" cy="-64" r="9" fill="#4a62b4" stroke="#27397a" stroke-width="2"/>
+      <path id="nerveFiber" d="M-40 -74 C 20 -80 60 -88 120 -92 S 180 -100 210 -96" fill="none" stroke="#ffe46b" stroke-width="3.5"/>
+      <g id="endings" fill="none" stroke="#ffe46b" stroke-width="2.2" stroke-linecap="round">
+        <path d="M-40 -74 l-16 -10 M-40 -74 l-14 8 M-40 -74 l-6 -16"/>
+        <path d="M-120 -70 l-12 -12 M-120 -70 l-14 6 M-120 -70 l10 -14"/>
+        <path d="M60 -30 l-10 -14 M60 -30 l12 -10 M60 -30 l2 14"/>
+      </g>
+      <path id="nerveFiber2" d="M-120 -70 C -80 -76 -50 -76 -40 -74" fill="none" stroke="#ffe46b" stroke-width="2.5"/>
+      <path id="nerveFiber3" d="M60 -30 C 80 -50 100 -80 120 -92" fill="none" stroke="#ffe46b" stroke-width="2.5"/>
+      <path id="nervePulse" d="M-40 -74 C 20 -80 60 -88 120 -92 S 180 -100 210 -96" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" pathLength="1" filter="url(#glowS)" opacity="0"/>
+      <circle id="insetRipple" cx="-2" cy="-30" r="5" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+      <g id="insetNeedle">
+        <rect x="-5" y="-260" width="10" height="230" fill="url(#steel)"/>
+        <path d="M-5 -30 L0 -12 L5 -30 Z" fill="#dfe6ea"/>
+      </g>
+      <g class="lbl" font-size="27" text-anchor="middle" fill="#fff" stroke-width="6">
+        <text x="-88" y="-97" font-size="24">עור</text>
+        <text x="-88" y="62">שריר</text>
+        <text x="-20" y="162">עצם</text>
+        <text x="150" y="-122" font-size="22" fill="#ffe46b">עצב</text>
+      </g>
+    </g>
+    <circle r="190" fill="none" stroke="#e8fdff" stroke-width="4"/>
+  </g>
+</svg>
+<div id="insetTitle" style="position:absolute;opacity:0;font-weight:700;font-size:38px;width:380px;text-align:center">מה יש מתחת לנקודה</div>
+<div id="caps"></div>
+<div id="end">
+  <div class="t1">דיקור הלחי</div>
+  <div class="t2">נקודה קטנה בלחי · השפעה על כל הגוף</div>
+  <div class="t3" id="cta">רוצים לבדוק אם זה מתאים לכם? שלחו הודעה</div>
+  <div class="t4" id="disc">המידע אינו תחליף לייעוץ רפואי.<br>התוצאות משתנות מאדם לאדם.</div>
+</div>
+</div>
+
+<script>
+"use strict";
+const DUR = 52;
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+const win = (t, a, b, fi = .45, fo = .35) => Math.min(easeOut(seg(t, a, a + fi)), 1 - seg(t, b - fo, b));
+
+/* ---------- points from the atlas (head-model.jpg pixels) ---------- */
+const CA = { 1:[551,339], 2:[547,421], 3:[538.5,481], 4:[530,541], 5:[621,390], 6:[614,438], 7:[598.6,495.2], 8:[583.2,552.4],
+  9:[519,404], 10:[446,400], 11:[375,481], 12:[348,502], 13:[562.4,536.8], 14:[474,579], 15:[387.3,586.3], 16:[356,590] };
+
+/* ---------- smooth outline helpers ---------- */
+function smooth(pts, closed) {
+  const n = pts.length, P = (i) => closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  const last = closed ? n : n - 1;
+  for (let i = 0; i < last; i++) {
+    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+  }
+  return closed ? d + "Z" : d;
+}
+
+/* body in side view, facing left like the head; world units = photo pixels */
+const FRONT = [[470,640],[478,700],[492,780],[500,860],[470,930],[420,1020],[385,1150],[378,1280],[395,1400],[418,1560],[428,1760],[436,1960],[452,2160],[476,2340],[492,2470],[478,2640],[476,2860],[494,3080],[512,3300],[516,3420],[528,3560],[540,3800],[556,4100],[572,4400],[584,4520],[540,4560],[450,4596],[396,4622],[386,4650],[420,4662],[560,4664],[728,4660]];
+const BACK = [[742,4628],[716,4540],[700,4440],[712,4250],[738,4020],[744,3800],[716,3560],[690,3420],[706,3220],[738,3000],[786,2760],[836,2560],[842,2420],[806,2260],[762,2120],[746,1960],[762,1760],[800,1560],[836,1360],[852,1160],[836,1010],[790,920],[748,850],[730,760],[724,660]];
+const OUT = FRONT.concat(BACK);
+const ARM = [[600,930],[548,990],[540,1150],[556,1400],[580,1650],[596,1880],[590,2080],[580,2300],[578,2460],[568,2560],[574,2700],[600,2800],[640,2812],[668,2760],[676,2620],[680,2470],[694,2280],[716,2060],[736,1880],[742,1660],[744,1420],[740,1180],[724,1010],[680,935]];
+const SPINE = [[688,470],[698,560],[706,660],[716,760],[738,900],[790,1150],[810,1350],[792,1600],[744,1850],[732,2000],[760,2200],[800,2380],[806,2480]];
+
+$("bodyFillP").setAttribute("d", smooth(OUT, false) + " L724 640 L470 640 Z");
+$("bodyGlowP").setAttribute("d", smooth(OUT.slice(4, -3), false));
+$("bodyLineP").setAttribute("d", smooth(OUT, false));
+$("armFillP").setAttribute("d", smooth(ARM, true));
+$("armLineP").setAttribute("d", smooth(ARM, true));
+$("spinePath").setAttribute("d", smooth(SPINE, false));
+
+const vert = [];
+{
+  const sp = $("spinePath"), L = sp.getTotalLength(), g = $("spineG");
+  const N = 24;
+  for (let i = 0; i < N; i++) {
+    const p = sp.getPointAtLength(L * (i + .5) / N), q = sp.getPointAtLength(Math.min(L, L * (i + .5) / N + 1));
+    const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI - 90;
+    const w = i < 7 ? 26 : i < 19 ? 32 : 38, h = (L / N) * .62;
+    const r = el("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: 7, transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`,
+      fill: "#7ff0f6", "fill-opacity": .22, stroke: "#9ff6fb", "stroke-opacity": .7, "stroke-width": 1.4, "vector-effect": "non-scaling-stroke" }, g);
+    vert.push({ r, cervical: i < 7 });
+  }
+}
+
+/* cheek map: a small body drawn across the cheek */
+const pathOf = (ids) => "M" + ids.map((i) => CA[i].join(" ")).join(" L");
+$("mapSpine").setAttribute("d", `M551 347 L${CA[5].join(" ")} L${CA[6].join(" ")} L${CA[7].join(" ")} L${CA[8].join(" ")}`);
+$("mapArm").setAttribute("d", `M${CA[5].join(" ")} L` + [9, 10, 11, 12].map((i) => CA[i].join(" ")).join(" L"));
+$("mapLeg").setAttribute("d", `M${CA[8].join(" ")} L` + [13, 14, 15, 16].map((i) => CA[i].join(" ")).join(" L"));
+const dots = [];
+for (const k of [2,3,4,6,7,8,9,10,11,12,13,14,15,16]) {
+  dots.push({ k, c: el("circle", { cx: CA[k][0], cy: CA[k][1], r: 4.2, fill: "#e9fdff", stroke: "#2aa7b8", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke" }, $("mapDots")) });
+}
+const LABELS = [["ראש", 551, 306, 0], ["צוואר", 652, 372, .25], ["גב", 640, 520, .45], ["יד", 405, 455, .6], ["רגל", 430, 616, .8]];
+const labelEls = LABELS.map(([s, x, y, at]) => { const t = el("text", { x, y, class: "lbl" }, $("mapLabels")); t.textContent = s; return { t, at }; });
+
+/* needle (world), pointing up-left from CA-5 */
+const DIR = [-0.26, -0.966];
+{
+  const g = $("needleG"), [x, y] = CA[5];
+  const ang = Math.atan2(DIR[1], DIR[0]) * 180 / Math.PI + 90;
+  const ng = el("g", { transform: `translate(${x} ${y}) rotate(${ang.toFixed(2)})` }, g);
+  el("rect", { x: -.8, y: 0, width: 1.6, height: 70, fill: "url(#steel)" }, ng);
+  el("path", { d: "M-.8 0 L0 -3 L.8 0 Z", fill: "#e9eef1" }, ng);
+  el("rect", { x: -3.4, y: 70, width: 6.8, height: 34, rx: 1.2, fill: "url(#copper)" }, ng);
+  for (let i = 0; i < 9; i++) el("rect", { x: -3.4, y: 72 + i * 3.6, width: 6.8, height: 1.2, fill: "#6b3f17", opacity: .55 }, ng);
+  el("circle", { cx: 0, cy: 106, r: 3.2, fill: "url(#copper)" }, ng);
+  // turn rotate so that +y points outward along DIR
+  ng.setAttribute("transform", `translate(${x} ${y}) rotate(${(Math.atan2(DIR[1], DIR[0]) * 180 / Math.PI - 90).toFixed(2)})`);
+  const n = [-DIR[1], DIR[0]];
+  const P = (a, b) => `${(x + n[0] * a + DIR[0] * b).toFixed(1)},${(y + n[1] * a + DIR[1] * b).toFixed(1)}`;
+  $("skinClipPoly").setAttribute("points", [P(-600, -.5), P(600, -.5), P(600, 900), P(-600, 900)].join(" "));
+}
+
+/* particles (screen space, seeded) */
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(7), PARTS = [];
+for (let i = 0; i < 70; i++) PARTS.push({ x: R() * 1080, y: R() * 1920, r: .8 + R() * 2.4, v: 8 + R() * 26, ph: R() * 6.28, a: .15 + R() * .4,
+  c: el("circle", { r: 1, fill: "#8ff3fa" }, $("particles")) });
+
+/* captions */
+const CAPS = [
+  [0.4, 5.8, '<div class="big"><span class="hr">צוואר תפוס?</span></div><div class="sub">כואב לסובב את הראש?</div>'],
+  [6.3, 12.8, '<div class="big">בדיקור הלחי</div><div class="sub">כל הגוף ממופה על הלחי,<br>כמו מפה קטנה</div>'],
+  [13.3, 19.9, '<div class="big"><span class="hl">נקודת הצוואר</span></div><div class="sub">ממש לפני האוזן,<br>מעל עצם הלחי</div>'],
+  [20.3, 24.0, '<div class="big">מחט דקיקה</div><div class="sub">דקה בהרבה ממחט של זריקה</div>'],
+  [24.2, 27.9, '<div class="big">הגוף מקבל אות</div><div class="sub">קצות עצבים קטנים מגיבים לגירוי</div>'],
+  [28.3, 31.9, '<div class="big">האות עולה אל המוח</div><div class="sub">דרך מערכת העצבים</div><div class="small">כך מסבירים חוקרים את פעולת הדיקור. המנגנון עדיין נחקר.</div>'],
+  [32.1, 35.9, '<div class="big"><span class="hl">והצוואר משתחרר</span></div><div class="sub">השרירים נרגעים<br>והכאב יכול לפחות</div>'],
+  [36.3, 40.0, '<div class="big">מקרה מהספר</div><div class="sub">אישה בת 33, חודש של כאב צוואר<br>וקושי לסובב את הראש</div>'],
+  [40.2, 43.9, '<div class="big"><span class="hl">אחרי שני טיפולים</span></div><div class="sub">הכאב חלף, והראש מסתובב<br>בחופשיות לשני הצדדים</div><div class="small">ספר "דיקור הלחי", וואנג יונגז\'ואו, עמ\' 208</div>'],
+];
+const capEls = CAPS.map(([a, b, html]) => { const d = document.createElement("div"); d.className = "cap"; d.innerHTML = `<div class="box">${html}</div>`; $("caps").appendChild(d); return { a, b, d }; });
+
+/* camera */
+const CAM = [
+  [0, 650, 980, .6, 540, 1240], [5.4, 650, 900, .68, 540, 1240],
+  [8.8, 505, 455, 2.1, 540, 1180], [12.9, 515, 455, 2.2, 540, 1180],
+  [14.8, 630, 560, 1.75, 540, 1200], [19.9, 630, 560, 1.82, 540, 1200],
+  [21.5, 615, 405, 3.0, 690, 1230], [27.7, 615, 405, 3.15, 690, 1230],
+  [30.4, 640, 800, .92, 540, 1230], [43.6, 640, 820, 1.0, 540, 1230],
+  [46.8, 610, 2400, .238, 540, 1360], [52, 610, 2400, .248, 540, 1360],
+];
+function camAt(t) {
+  let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
+  const A = CAM[i], B = CAM[i + 1], e = ease(seg(t, A[0], B[0]));
+  const s = Math.exp(lerp(Math.log(A[3]), Math.log(B[3]), e));
+  const u = Math.abs(A[3] - B[3]) < 1e-6 ? e : (1 / A[3] - 1 / s) / (1 / A[3] - 1 / B[3]);
+  return { cx: lerp(A[1], B[1], u), cy: lerp(A[2], B[2], u), s, ax: lerp(A[4], B[4], e), ay: lerp(A[5], B[5], e) };
+}
+
+/* ---------- the deterministic frame ---------- */
+function renderAt(t) {
+  const c = camAt(t);
+  $("world").setAttribute("transform", `translate(${(c.ax - c.cx * c.s).toFixed(2)} ${(c.ay - c.cy * c.s).toFixed(2)}) scale(${c.s.toFixed(5)})`);
+  const toScreen = (x, y) => [c.ax + (x - c.cx) * c.s, c.ay + (y - c.cy) * c.s];
+
+  // particles
+  for (const p of PARTS) {
+    const y = ((p.y - t * p.v) % 1920 + 1920) % 1920, x = p.x + Math.sin(t * .4 + p.ph) * 14;
+    p.c.setAttribute("cx", x.toFixed(1)); p.c.setAttribute("cy", y.toFixed(1)); p.c.setAttribute("r", p.r);
+    p.c.setAttribute("opacity", (p.a * (.6 + .4 * Math.sin(t * 1.3 + p.ph))).toFixed(3));
+  }
+
+  // head look: hologram -> skin -> half hologram (to see the brain) -> hologram
+  const nat = t < 6 ? 0 : t < 28 ? ease(seg(t, 6.2, 8.8)) : t < 44 ? 1 - .68 * ease(seg(t, 28.2, 30.2)) : .32 * (1 - ease(seg(t, 44, 46)));
+  const holo = t < 6 ? 1 : t < 28 ? 1 - ease(seg(t, 6.2, 8.8)) : t < 44 ? .7 * ease(seg(t, 28.2, 30.2)) : .7 + .3 * ease(seg(t, 44, 46));
+  $("headNat").setAttribute("opacity", nat.toFixed(3));
+  $("headHolo").setAttribute("opacity", holo.toFixed(3));
+  const nod = t > 40 && t < 44.5 ? Math.sin((t - 40) * 2.2) * 5 * Math.sin(Math.PI * seg(t, 40, 44.5)) : 0;
+  $("headG").setAttribute("transform", `rotate(${nod.toFixed(2)} 640 690)`);
+
+  // body hologram presence (dimmer during close-ups)
+  const bodyOp = t < 6 ? 1 : t < 28 ? 1 - .45 * ease(seg(t, 6.5, 9)) : .55 + .45 * ease(seg(t, 28, 30.5));
+  $("bodyG").setAttribute("opacity", bodyOp.toFixed(3));
+
+  // pain at the neck, then calm
+  const sigDone = 32.6;
+  const pain = t < sigDone ? 1 : 1 - ease(seg(t, sigDone, 34.6));
+  const beat = .72 + .28 * Math.sin(t * 5.2);
+  const painView = t < 6.3 ? 1 : t < 13 ? 1 - .7 * ease(seg(t, 6.3, 7.5)) : t < 20 ? .3 + .7 * ease(seg(t, 13.2, 14.6)) : 1;
+  $("painG").setAttribute("opacity", (pain * beat * painView).toFixed(3));
+  $("bolts").setAttribute("opacity", (pain * (t < 6 ? 1 : .6) * (Math.sin(t * 9) > -.2 ? 1 : .25)).toFixed(3));
+  const calm = t < sigDone ? 0 : ease(seg(t, sigDone, 34.6)) * (t > 44 ? .8 : 1) * (.8 + .2 * Math.sin(t * 2));
+  $("calmG").setAttribute("opacity", calm.toFixed(3));
+  for (const v of vert) {
+    if (v.cervical) { v.r.setAttribute("fill", pain > .02 ? "#ff6a5a" : "#7ff0f6"); v.r.setAttribute("fill-opacity", (.22 + .5 * pain * beat).toFixed(3)); }
+  }
+  [["ripple1", 0], ["ripple2", .5]].forEach(([id, off]) => {
+    const k = seg(t, sigDone + off, sigDone + off + 1.6);
+    $(id).setAttribute("r", (20 + 260 * easeOut(k)).toFixed(1));
+    $(id).setAttribute("opacity", (k > 0 && k < 1 ? (1 - k) * .9 : 0).toFixed(3));
+  });
+
+  // turning ring: stuck (red) in the hook, free (teal) after the treatment
+  const ringOp = Math.max(win(t, .8, 5.9) * .9, win(t, 36.4, 44.2) * .95);
+  $("ringG").setAttribute("opacity", ringOp.toFixed(3));
+  const free = t > 30;
+  $("ringBase").setAttribute("stroke", free ? "#7bffd9" : "#ff6a5a");
+  $("ringBase").setAttribute("stroke-opacity", ".5");
+  $("ringDash").setAttribute("stroke", free ? "#c8fff0" : "#ff8a7a");
+  if (free) { $("ringDash").setAttribute("stroke-dasharray", ".22 .78"); $("ringDash").setAttribute("stroke-dashoffset", (-(t - 36.4) * .32).toFixed(4)); }
+  else { const j = .04 * Math.sin(t * 3.1) + .012 * Math.sin(t * 23); $("ringDash").setAttribute("stroke-dasharray", ".1 .9"); $("ringDash").setAttribute("stroke-dashoffset", (.05 + j).toFixed(4)); }
+
+  // cheek map draws on (S2), stays faint later
+  const mapOp = t < 6.5 ? 0 : t < 13 ? easeOut(seg(t, 6.6, 7.4)) : t < 28 ? 1 - .55 * ease(seg(t, 13, 14.6)) : t < 44 ? .45 * (1 - ease(seg(t, 28, 30))) : 0;
+  $("mapG").setAttribute("opacity", mapOp.toFixed(3));
+  const draw = (id, a, b) => { const k = ease(seg(t, a, b)); $(id).setAttribute("stroke-dasharray", `${k.toFixed(4)} 1`); };
+  draw("mapHead", 7.0, 7.8); draw("mapSpine", 7.6, 9.0); draw("mapArm", 8.6, 10.0); draw("mapLeg", 9.4, 10.9);
+  for (const d of dots) {
+    const order = [2,3,4,6,7,8,9,10,11,12,13,14,15,16].indexOf(d.k);
+    d.c.setAttribute("opacity", easeOut(seg(t, 7.8 + order * .2, 8.2 + order * .2)).toFixed(3));
+  }
+  for (const L of labelEls) L.t.setAttribute("opacity", (easeOut(seg(t, 9.6 + L.at * 2, 10.2 + L.at * 2)) * (t < 13 ? 1 : 0)).toFixed(3));
+
+  // CA-5 marker
+  const ca5 = t < 13.2 ? 0 : t < 44 ? easeOut(seg(t, 13.3, 14.0)) : 1;
+  $("ca5G").setAttribute("opacity", ca5.toFixed(3));
+  const rp = ((t - 13.3) % 1.4) / 1.4;
+  $("ca5Ring").setAttribute("r", (8 + 26 * rp).toFixed(1));
+  $("ca5Ring").setAttribute("stroke-opacity", (1 - rp).toFixed(3));
+
+  // link: the neck point on the cheek <-> the neck
+  const linkOp = Math.max(win(t, 15.4, 19.9, .5, .4), win(t, 47.4, 60, .8, .1) * .85);
+  $("linkArc").setAttribute("opacity", linkOp.toFixed(3));
+  $("linkArc").setAttribute("stroke-dashoffset", (-t * 40).toFixed(1));
+  $("linkHead").setAttribute("opacity", linkOp.toFixed(3));
+  const pk = ease(seg(t, 15.4, 16.6));
+  $("linkArc").style.clipPath = "";
+  $("linkArc").setAttribute("pathLength", "1");
+  $("linkArc").setAttribute("stroke-dasharray", t < 17 ? `${pk.toFixed(4)} 1` : ".018 .022");
+
+  // needle: approach, touch, go in, stay
+  const appr = 1 - ease(seg(t, 20.6, 21.8));
+  const depth = 14 * ease(seg(t, 22.0, 22.9));
+  const nOp = t < 20.4 ? 0 : t < 44 ? easeOut(seg(t, 20.4, 20.9)) : 1 - seg(t, 44, 45.5);
+  const off = appr * 160 - depth;
+  $("needleG").setAttribute("opacity", nOp.toFixed(3));
+  $("needleG").setAttribute("transform", `translate(${(DIR[0] * off).toFixed(2)} ${(DIR[1] * off).toFixed(2)})`);
+  const dk = seg(t, 21.8, 23.2);
+  $("dimple").setAttribute("opacity", (dk > 0 && t < 44 ? .9 * (1 - dk * .6) : 0).toFixed(3));
+  $("dimple").setAttribute("r", (3 + 10 * easeOut(dk)).toFixed(1));
+
+  // nerve signal: cheek -> brain -> neck
+  const sA = seg(t, 29.4, 30.7), sB = seg(t, 31.2, sigDone);
+  const dash = (id, k, on) => { $(id).setAttribute("stroke-dasharray", ".14 3"); $(id).setAttribute("stroke-dashoffset", (.14 - k * 1.14).toFixed(4)); $(id).setAttribute("opacity", on ? 1 : 0); };
+  dash("sigA", ease(sA), sA > 0 && sA < 1); dash("sigB", ease(sB), sB > 0 && sB < 1);
+  const trail = (id, k, a, b) => { $(id).setAttribute("stroke-dasharray", `${k.toFixed(4)} 2`); $(id).setAttribute("opacity", (k > 0 ? .55 * win(t, a, b, .1, .8) : 0).toFixed(3)); };
+  trail("sigTrailA", ease(sA), 29.4, 36); trail("sigTrailB", ease(sB), 31.2, 36);
+  const brain = Math.max(.25 * ease(seg(t, 28.4, 30)) * (t < 44 ? 1 : 0), seg(t, 30.5, 30.9) * (1 - seg(t, 31.0, 32.4)));
+  $("brain").setAttribute("opacity", brain.toFixed(3));
+  $("brainLines").setAttribute("opacity", (brain * .9).toFixed(3));
+
+  // inset cutaway under CA-5
+  const inOp = win(t, 21.6, 27.9, .5, .4), ins = .6 + .4 * easeOut(seg(t, 21.6, 22.2));
+  const IX = 250, IY = 860;
+  $("insetG").setAttribute("opacity", inOp.toFixed(3));
+  $("insetG").setAttribute("transform", `translate(${IX} ${IY}) scale(${ins.toFixed(4)})`);
+  const it = $("insetTitle"); it.style.opacity = inOp.toFixed(3); it.style.left = (IX - 190) + "px"; it.style.top = (IY - 270) + "px";
+  const [sx, sy] = toScreen(...CA[5]);
+  const dx = sx - IX, dy = sy - IY, dl = Math.hypot(dx, dy) || 1;
+  const L = $("insetLink"); L.setAttribute("x1", (IX + dx / dl * 192 * ins).toFixed(1)); L.setAttribute("y1", (IY + dy / dl * 192 * ins).toFixed(1));
+  L.setAttribute("x2", (sx - dx / dl * 16).toFixed(1)); L.setAttribute("y2", (sy - dy / dl * 16).toFixed(1)); L.setAttribute("opacity", (inOp * .9).toFixed(3));
+  const tip = lerp(-150, 40, ease(seg(t, 22.0, 22.9)));
+  $("insetNeedle").setAttribute("transform", `translate(0 ${(tip + 12).toFixed(1)})`);
+  const hit = seg(t, 22.8, 24.0);
+  $("insetRipple").setAttribute("cy", (tip - 30 + 12).toFixed(1));
+  $("insetRipple").setAttribute("r", (5 + 60 * easeOut(hit)).toFixed(1));
+  $("insetRipple").setAttribute("opacity", (hit > 0 && hit < 1 ? 1 - hit : 0).toFixed(3));
+  const glowN = t > 22.8 ? .55 + .45 * Math.sin(t * 8) : 0;
+  $("endings").setAttribute("stroke", glowN ? "#fff7b0" : "#ffe46b");
+  $("endings").setAttribute("stroke-width", (2.2 + 1.6 * glowN).toFixed(2));
+  const pp = t > 23.0 ? ((t - 23.0) % .9) / .9 : -1;
+  $("nervePulse").setAttribute("stroke-dasharray", ".12 3");
+  $("nervePulse").setAttribute("stroke-dashoffset", (.12 - pp * 1.12).toFixed(4));
+  $("nervePulse").setAttribute("opacity", pp >= 0 ? 1 : 0);
+
+  // captions
+  for (const C of capEls) {
+    const o = win(t, C.a, C.b);
+    C.d.style.opacity = o.toFixed(3);
+    C.d.style.transform = `translateY(${((1 - easeOut(seg(t, C.a, C.a + .45))) * 26).toFixed(1)}px)`;
+  }
+  // end card
+  const eo = easeOut(seg(t, 44.6, 45.4));
+  $("end").style.opacity = eo.toFixed(3);
+  $("end").style.transform = `translateY(${((1 - eo) * 24).toFixed(1)}px)`;
+  $("cta").style.opacity = easeOut(seg(t, 46.4, 47.0)).toFixed(3);
+  $("disc").style.opacity = easeOut(seg(t, 47.4, 48.0)).toFixed(3);
+}
+
+window.renderAt = renderAt;
+window.FILM_DUR = DUR;
+
+/* preview: play in real time, scaled to the window */
+function fit() {
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+  const st = $("stage"); st.style.transform = `scale(${s})`; st.style.position = "absolute";
+  st.style.left = ((innerWidth - 1080 * s) / 2) + "px"; st.style.top = ((innerHeight - 1920 * s) / 2) + "px";
+}
+if (!/render/.test(location.search)) {
+  addEventListener("resize", fit); fit();
+  const t0 = performance.now();
+  const loop = (now) => { renderAt(((now - t0) / 1000) % DUR); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+} else renderAt(0);
+</script>
+</body>
+</html>
