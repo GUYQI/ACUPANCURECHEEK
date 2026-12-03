@@ -13,7 +13,8 @@ const out = resolve(args[0] && !args[0].startsWith("--") ? args[0] : join(here, 
 const FPS = 30;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-await page.goto("file://" + join(here, "film.html") + "?render");
+const page_ = opt("--page", "film.html"); page.on("pageerror", (e) => console.log("PAGE ERROR", e.message)); page.on("console", (m) => { if (m.type() === "error") console.log("console:", m.text()); });
+await page.goto("file://" + join(here, page_) + "?render");
 await page.evaluate(() => document.fonts.ready);
 const stage = page.locator("#stage");
 const stills = opt("--stills");
