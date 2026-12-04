@@ -101,16 +101,10 @@ const SEG = [
       { c: [300, 560], r: [260, 330], p: [330, 960], rot: .5 * Math.sin(u * 1.2), dy: -1.5 * br },
       { c: [420, 1250], r: [420, 200], p: [420, 1376], sy: 1 + .01 * br, in: .3 } ]; } },
   { id: "back",  kind: "seq", dir: "assets/f4", fps: 24, n: 120, src: 0, a: 12.2, b: 15.9, fin: true, fout: true },
-  { id: "free",  kind: "pup", img: "assets/s6-smile.jpg", W: 1536, H: 2752, a: 15.6, b: 18.5,
-    keys: [[720, 1330, 1.12], [700, 1250, 1.28]],
-    bones: (u) => { const turn = Math.sin(u * 2.3) * sstep(0, .5, u), br = Math.sin(u * 2);
-      return [
-      { c: [860, 960], r: [520, 640], p: [1040, 1700], rot: 3.2 * turn, sx: 1 - .025 * Math.abs(turn), dx: -14 * turn, dy: -3 * br },
-      { c: [700, 500], r: [520, 260], dx: 3 * Math.sin(u * 2.4), dy: 2 * Math.sin(u * 1.9) },
-      { c: [1000, 2300], r: [800, 520], p: [1000, 2752], sy: 1 + .012 * br, in: .3 } ]; } },
+  { id: "turn",  kind: "seq", dir: "assets/f5", fps: 24, n: 120, src: 0, a: 15.6, b: 20.6, fin: true },
 ];
-const DUR = 21.5;
-const CARD_AT = 18.3;
+const DUR = 23.6;
+const CARD_AT = 20.4;
 const byId = Object.fromEntries(SEG.map((s) => [s.id, s]));
 
 /* ---------- puppet warp (see reel.html): soft-weighted bones bend a textured grid ---------- */
@@ -187,7 +181,7 @@ const CAPS = window.CAPS = [
   [8.2, 10.1, '<div class="big"><span class="gold">מאתרים את הנקודה</span></div>'],
   [10.2, 12.2, '<div class="big">מחט דקה</div><div class="sub">בעדינות, דרך צינורית</div>'],
   [12.5, 15.8, '<div class="big"><span class="grn">השרירים משתחררים</span></div>'],
-  [15.9, 18.3, '<div class="big">והצוואר חופשי</div><div class="sub">טיפול של 20–40 דקות</div>'],
+  [15.9, 20.4, '<div class="big">והצוואר חופשי</div><div class="sub">טיפול של 20–40 דקות</div>'],
 ];
 const caps = CAPS.map(([a, b, h, now]) => { const d = document.createElement("div"); d.className = "cap"; d.innerHTML = `<div class="box">${wrap(h)}</div>`; $("caps").appendChild(d); return { a, b, now, d, w: [...d.querySelectorAll(".w")] }; });
 
@@ -220,13 +214,8 @@ async function renderAt(t) {
       setC(tapGlow, p, 60 * p[2]); tapGlow.setAttribute("opacity", (tp > 0 && tp < 1 ? Math.sin(Math.PI * tp) : 0).toFixed(3));
       tapR.forEach((r, i) => { const k = seg(t, S.a + 1.1 + i * .18, S.a + 2.15 + i * .18); setC(r, p, (16 + 130 * easeOut(k)) * p[2]); r.setAttribute("opacity", (k > 0 && k < 1 ? (1 - k) * .9 : 0).toFixed(3)); });
       $("flash").style.opacity = (tp > 0 && tp < .25 ? .2 * (1 - tp / .25) : 0).toFixed(3); } else $("flash").style.opacity = 0; }
-  { const S = byId.free, o = t >= S.a && t < S.b ? win(t, S.a + .3, S.b, .4, .2) : 0; $("oFree").setAttribute("opacity", o.toFixed(3));
-    if (o > 0) { const c = mapPt(S, t, [960, 1610]), g = mapPt(S, t, [1010, 1720]);
-      for (const e of [arcBase, arcDash]) setE(e, c, 360 * c[2], 78 * c[2]);
-      arcBase.setAttribute("opacity", ".6"); arcDash.setAttribute("stroke-dasharray", ".28 .72"); arcDash.setAttribute("stroke-dashoffset", f2(-(t - S.a) * .45));
-      setE(glow6, g, 260 * g[2], 200 * g[2]); glow6.setAttribute("opacity", (.7 + .3 * Math.sin(t * 3)).toFixed(3)); } }
   // sunlight dust over the clinic pictures
-  const clinic = Math.max(...["calm", "palp", "tube", "free"].map((id) => { const S = byId[id]; return t >= S.a && t < S.b ? Math.min(seg(t, S.a, S.a + X), 1 - seg(t, S.b - X, S.b)) : 0; }));
+  const clinic = Math.max(...["calm", "palp", "tube"].map((id) => { const S = byId[id]; return t >= S.a && t < S.b ? Math.min(seg(t, S.a, S.a + X), 1 - seg(t, S.b - X, S.b)) : 0; }));
   $("motes").setAttribute("opacity", clinic.toFixed(3));
   for (const m of MOTES) { const y = ((m.y - t * m.v) % 1920 + 1920) % 1920, x = m.x + 22 * Math.sin(t * .5 + m.ph); setC(m.e, [x, y], m.r); m.e.setAttribute("opacity", (m.a * (.5 + .5 * Math.sin(t * 1.4 + m.ph))).toFixed(3)); }
   // captions
