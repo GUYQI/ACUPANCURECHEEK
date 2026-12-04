@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צוואר תפוס – גיא-צ'י</title>
+<style>
+@font-face{font-family:Heebo;font-weight:400;src:url(../neck-film/fonts/heebo-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:700;src:url(../neck-film/fonts/heebo-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:900;src:url(../neck-film/fonts/heebo-hebrew-900-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400;src:url(../neck-film/fonts/heebo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022}
+@font-face{font-family:Heebo;font-weight:700;src:url(../neck-film/fonts/heebo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022}
+@font-face{font-family:Heebo;font-weight:900;src:url(../neck-film/fonts/heebo-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022}
+html,body{margin:0;background:#111;font-family:Heebo,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#000;transform-origin:0 0}
+#gl,#ov,#grain{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#grain{opacity:.055;mix-blend-mode:overlay;pointer-events:none}
+.cap{position:absolute;left:50px;right:50px;top:250px;text-align:center;opacity:0}
+.cap .box{display:inline-block;padding:20px 44px 26px;border-radius:40px;background:rgba(18,20,38,.58);box-shadow:0 14px 50px rgba(0,0,0,.28)}
+.cap .big{font-weight:900;font-size:92px;line-height:1.05;color:#fff;letter-spacing:-.5px}
+.cap .sub{font-weight:700;font-size:46px;line-height:1.25;color:#e9e6ff;margin-top:8px}
+.cap .w{display:inline-block;white-space:pre}
+.red{color:#ff8f7a}.grn{color:#8ff0c8}.gold{color:#ffd79a}
+#end{position:absolute;inset:0;background:#f4efe8;opacity:0}
+#end .t1{position:absolute;left:0;right:0;top:330px;text-align:center;font-weight:900;font-size:104px;color:#4a67b0;line-height:1.05}
+#end .t2{position:absolute;left:0;right:0;top:470px;text-align:center;font-weight:700;font-size:48px;color:#5d6f9c}
+#end img{position:absolute;left:10px;width:1060px;top:640px}
+#end .cta{position:absolute;left:0;right:0;top:1250px;text-align:center}
+#end .cta span{display:inline-block;font-weight:900;font-size:50px;color:#fff;background:#4a67b0;padding:22px 50px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<svg id="ov" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="redGlow"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".85"/><stop offset=".5" stop-color="#ff3b2b" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b2b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ptGlow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#9ff7ff" stop-opacity=".7"/><stop offset="1" stop-color="#7fe8ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="softGlow"><stop offset="0" stop-color="#bff9ff" stop-opacity=".55"/><stop offset=".55" stop-color="#7fe8ff" stop-opacity=".2"/><stop offset="1" stop-color="#7fe8ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="grnGlow"><stop offset="0" stop-color="#9dffd8" stop-opacity=".8"/><stop offset=".5" stop-color="#4fe0b0" stop-opacity=".3"/><stop offset="1" stop-color="#4fe0b0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="screenGlow"><stop offset="0" stop-color="#9cc8ff" stop-opacity=".5"/><stop offset="1" stop-color="#9cc8ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mote"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+    <radialGradient id="musTight" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ff6b57"/><stop offset=".7" stop-color="#c62a2a"/><stop offset="1" stop-color="#7a1018"/></radialGradient>
+    <radialGradient id="musCalm" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#f4a99a"/><stop offset=".7" stop-color="#d86f66"/><stop offset="1" stop-color="#a5474a"/></radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  </defs>
+  <g id="o1"></g><g id="o2"></g><g id="o3"></g><g id="o4"></g><g id="o5"></g><g id="o6"></g><g id="motes"></g>
+</svg>
+<canvas id="grain" width="540" height="960"></canvas>
+<div id="caps"></div>
+<div id="end">
+  <div class="t1">צוואר תפוס?</div>
+  <div class="t2">דיקור הלחי יכול לעזור</div>
+  <img src="assets/logo-card.jpg" alt="">
+  <div class="cta"><span>קבעו תור: 052-6142500</span></div>
+</div>
+<div id="flash"></div>
+</div>
+<script>
+"use strict";
+const DUR = 17;
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+const back = (k) => { const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const win = (t, a, b, fi = .3, fo = .3) => Math.min(easeOut(seg(t, a, a + fi)), 1 - seg(t, b - fo, b));
+const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+const f2 = (x) => x.toFixed(2);
+// a damped spring answering an impulse at time a: 0 before, rings, then settles
+const ring = (t, a, freq = 14, damp = 5) => t < a ? 0 : Math.exp(-(t - a) * damp) * Math.sin((t - a) * freq);
+// a press: rises, holds, releases
+const press = (t, a, b, r = .18) => Math.min(sstep(a, a + r, t), 1 - sstep(b - r, b, t));
+
+/* ---------- puppet bones: soft-weighted transforms on each illustration ----------
+   A bone is an ellipse of influence {c, r} with a smooth falloff and a transform about pivot p:
+   rotation (deg), scale (sx, sy) and translation (dx, dy). Each vertex of the picture moves by the
+   weighted sum of its bones' displacements, so the drawing bends and never tears. */
+function boneW(b, x, y) { const dx = (x - b.c[0]) / b.r[0], dy = (y - b.c[1]) / b.r[1]; return 1 - sstep(b.in ?? .45, 1, Math.sqrt(dx * dx + dy * dy)); }
+function deform(bones, x, y) {
+  let ox = 0, oy = 0;
+  for (const b of bones) {
+    const w = boneW(b, x, y); if (w <= 0) continue;
+    const p = b.p || b.c, a = (b.rot || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    const lx = (x - p[0]) * (b.sx || 1), ly = (y - p[1]) * (b.sy || 1);
+    ox += w * (p[0] + lx * c - ly * s + (b.dx || 0) - x); oy += w * (p[1] + lx * s + ly * c + (b.dy || 0) - y);
+  }
+  return [x + ox, y + oy];
+}
+
+/* ---------- scenes ---------- */
+const SCENES = [
+  { id: 1, src: "assets/s1-pain-night.jpg", W: 1536, H: 2750, a: 0, b: 2.75, keys: [[0, 760, 1610, 1.22], [2.75, 560, 1580, 1.62]],
+    bones: (t) => {
+      const tryTurn = -4.5 * Math.sin(Math.PI * seg(t, .45, 1.15)) * (t < 1.15 ? 1 : 0), jolt = 3.2 * ring(t, 1.15, 16, 4.5), br = Math.sin(t * 2.4);
+      return [
+        { c: [800, 1320], r: [380, 420], p: [660, 1660], rot: tryTurn + jolt + .6 * Math.sin(t * 1.7), dy: -3 * br },
+        { c: [480, 1520], r: [190, 190], dx: 9 * Math.sin(t * 7.5), dy: 6 * Math.cos(t * 7.5) + 4 * jolt },
+        { c: [1120, 1720], r: [260, 190], dx: 5 * Math.sin(t * 7.5), dy: 3 * Math.cos(t * 7.5) },
+        { c: [620, 2150], r: [720, 520], p: [620, 2750], sy: 1 + .011 * br, in: .3 } ]; } },
+  { id: 2, src: "assets/s2-profile.png", W: 941, H: 1672, a: 2.55, b: 5.55, keys: [[2.55, 470, 760, 1.42], [5.55, 520, 720, 1.62]],
+    bones: (t) => { const br = Math.sin(t * 2.2); return [
+      { c: [520, 660], r: [380, 360], p: [620, 1050], rot: 1.4 * Math.sin(t * 1.3), dy: -2 * br },
+      { c: [640, 470], r: [300, 170], dx: 2.2 * Math.sin(t * 2.1), dy: 1.6 * Math.sin(t * 1.7 + 1) },
+      { c: [600, 1450], r: [520, 320], p: [600, 1672], sy: 1 + .012 * br, in: .3 } ]; } },
+  { id: 3, src: "assets/s3-palpation.png", W: 941, H: 1672, a: 5.35, b: 7.35, keys: [[5.35, 520, 720, 1.62], [7.35, 560, 680, 1.95]],
+    bones: (t) => { const pr = press(t, 5.6, 7.1, .35), circ = pr * 3.5; return [
+      { c: [520, 660], r: [380, 360], p: [620, 1050], rot: .8 * Math.sin(t * 1.3) + 1.2 * pr, dy: -1.5 * Math.sin(t * 2.2) },
+      { c: [660, 870], r: [210, 300], dx: -9 * pr + circ * Math.sin(t * 8), dy: -5 * pr + circ * Math.cos(t * 8) },
+      { c: [860, 1180], r: [200, 330], dx: -5 * pr, dy: -3 * pr },
+      { c: [520, 640], r: [70, 60], dx: -3 * pr, in: .1 } ]; } },
+  { id: 4, src: "assets/s4-tube.jpg", W: 1536, H: 2750, a: 7.15, b: 9.75, keys: [[7.15, 620, 1450, 1.5], [9.75, 560, 1380, 1.9]],
+    bones: (t) => { const lift = sstep(7.3, 7.9, t) * (1 - sstep(8.05, 8.15, t)), tap = ring(t, 8.15, 22, 7);
+      return [
+      { c: [960, 1210], r: [290, 170], p: [1250, 1450], rot: -7 * lift + 2 * tap, dx: 10 * lift, dy: -14 * lift + 6 * tap },
+      { c: [1240, 1500], r: [330, 360], dx: 4 * lift, dy: -4 * lift },
+      { c: [720, 1780], r: [380, 520], dx: 2 * Math.sin(t * 1.6), dy: 2.5 * tap },
+      { c: [500, 1100], r: [520, 600], p: [700, 2200], rot: .4 * Math.sin(t * 1.1) } ]; } },
+  { id: 5, src: "assets/s2-profile.png", W: 941, H: 1672, a: 9.55, b: 12.75, keys: [[9.55, 515, 900, 1.12], [12.75, 555, 900, 1.24]],
+    bones: (t) => { const rel = ease(seg(t, 11.0, 12.0)), br = Math.sin(t * (2.6 - .8 * rel));
+      return [
+      { c: [520, 660], r: [380, 360], p: [620, 1050], rot: -2.2 * (1 - rel) + 2.5 * rel * Math.sin((t - 11) * 1.8), dy: 4 * (1 - rel) - 2 * br },
+      { c: [780, 1060], r: [260, 160], dy: -10 * (1 - rel), in: .3 },
+      { c: [600, 1450], r: [520, 320], p: [600, 1672], sy: 1 + .014 * br, in: .3 } ]; } },
+  { id: 6, src: "assets/s6-smile.jpg", W: 1536, H: 2752, a: 12.55, b: 14.85, keys: [[12.55, 720, 1330, 1.12], [14.85, 700, 1250, 1.28]],
+    bones: (t) => { const u = t - 12.55, turn = Math.sin(u * 2.3) * sstep(0, .5, u), br = Math.sin(t * 2);
+      return [
+      { c: [860, 960], r: [520, 640], p: [1040, 1700], rot: 3.2 * turn, sx: 1 - .025 * Math.abs(turn), dx: -14 * turn, dy: -3 * br },
+      { c: [700, 500], r: [520, 260], dx: 3 * Math.sin(t * 2.4), dy: 2 * Math.sin(t * 1.9) },
+      { c: [1000, 2300], r: [800, 520], p: [1000, 2752], sy: 1 + .012 * br, in: .3 } ]; } },
+];
+function camOf(S, t) {
+  const k = S.keys, e = ease(seg(t, k[0][0], k[1][0]));
+  const z = lerp(k[0][3], k[1][3], e), sc = 1080 / S.W * z;
+  // a slow handheld drift keeps every shot breathing
+  const cx = lerp(k[0][1], k[1][1], e) + 6 * Math.sin(t * .9 + S.id), cy = lerp(k[0][2], k[1][2], e) + 5 * Math.sin(t * .7 + S.id * 2);
+  return { sc, tx: 540 - cx * sc, ty: 960 - cy * sc };
+}
+const fadeOf = (S, t) => t < S.a || t >= S.b ? 0 : (S.id === 1 && t < .2 ? 1 : Math.min(seg(t, S.a, S.a + .2), 1 - seg(t, S.b - .2, S.b)));
+function mapPt(S, t, p, bones) { const q = deform(bones, p[0], p[1]), c = camOf(S, t); return [c.tx + q[0] * c.sc, c.ty + q[1] * c.sc, c.sc]; }
+
+/* ---------- WebGL: each illustration is a textured grid the bones bend ---------- */
+const GX = 40, GY = 72;
+const gl = $("gl").getContext("webgl2", { preserveDrawingBuffer: true, premultipliedAlpha: false, antialias: true });
+const VS = `#version 300 es
+in vec2 aPos; in vec2 aUV; out vec2 vUV;
+void main(){ vUV = aUV; gl_Position = vec4(aPos.x / 540.0 - 1.0, 1.0 - aPos.y / 960.0, 0.0, 1.0); }`;
+const FS = `#version 300 es
+precision highp float; in vec2 vUV; uniform sampler2D uTex; uniform float uA; uniform vec3 uTint; out vec4 o;
+void main(){ vec4 c = texture(uTex, vUV); o = vec4(c.rgb * uTint, uA); }`;
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+const loc = { pos: gl.getAttribLocation(prog, "aPos"), uv: gl.getAttribLocation(prog, "aUV"), tex: gl.getUniformLocation(prog, "uTex"), a: gl.getUniformLocation(prog, "uA"), tint: gl.getUniformLocation(prog, "uTint") };
+const idx = []; for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) { const a = j * (GX + 1) + i; idx.push(a, a + 1, a + GX + 1, a + 1, a + GX + 2, a + GX + 1); }
+const ibo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+const uvs = new Float32Array((GX + 1) * (GY + 1) * 2); for (let j = 0; j <= GY; j++) for (let i = 0; i <= GX; i++) { uvs[(j * (GX + 1) + i) * 2] = i / GX; uvs[(j * (GX + 1) + i) * 2 + 1] = j / GY; }
+const uvBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.bufferData(gl.ARRAY_BUFFER, uvs, gl.STATIC_DRAW);
+const posBuf = gl.createBuffer(), pos = new Float32Array((GX + 1) * (GY + 1) * 2);
+let loaded = 0; const textures = {}, NSRC = new Set(SCENES.map((s) => s.src)).size;
+for (const S of SCENES) {
+  if (textures[S.src]) continue;
+  const img = new Image(), T = { img, tex: gl.createTexture() }; textures[S.src] = T;
+  img.onload = () => { gl.bindTexture(gl.TEXTURE_2D, T.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (++loaded === NSRC) { window.READY = true; renderAt(window.__t || 0); } };
+  img.src = S.src;
+}
+function drawScene(S, t, alpha, tint) {
+  const bones = S.bones(t), c = camOf(S, t);
+  for (let j = 0; j <= GY; j++) for (let i = 0; i <= GX; i++) {
+    const q = deform(bones, S.W * i / GX, S.H * j / GY), k = (j * (GX + 1) + i) * 2;
+    pos[k] = c.tx + q[0] * c.sc; pos[k + 1] = c.ty + q[1] * c.sc;
+  }
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(loc.pos); gl.vertexAttribPointer(loc.pos, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.enableVertexAttribArray(loc.uv); gl.vertexAttribPointer(loc.uv, 2, gl.FLOAT, false, 0, 0);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, textures[S.src].tex); gl.uniform1i(loc.tex, 0);
+  gl.uniform1f(loc.a, alpha); gl.uniform3fv(loc.tint, tint);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+}
+
+/* ---------- overlays ---------- */
+const O = (n) => $("o" + n);
+// 1: throbbing pain at the neck, the laptop's flicker on his face
+const g1 = el("circle", { fill: "url(#redGlow)" }, O(1));
+const rings1 = [0, 1, 2].map(() => el("circle", { fill: "none", stroke: "#ff7a5c", "stroke-width": 5 }, O(1)));
+const scr1 = el("ellipse", { fill: "url(#screenGlow)" }, O(1));
+// 2: a small glowing body on the cheek; illustrative only, no point positions
+const fig2 = el("g", {}, O(2));
+const cheek2 = el("ellipse", { fill: "url(#softGlow)" }, fig2);
+const figMass = el("g", { opacity: .5, filter: "url(#blur3)" }, fig2);
+const figFill = el("path", { fill: "none", stroke: "#bff6ff", "stroke-linecap": "round", "stroke-linejoin": "round" }, figMass);
+const figHeadFill = el("circle", { fill: "#bff6ff" }, figMass);
+const figBody = el("path", { fill: "none", stroke: "#f2feff", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, filter: "url(#soft)" }, fig2);
+const figHead = el("circle", { fill: "none", stroke: "#f2feff", "stroke-width": 3, pathLength: 1, filter: "url(#soft)" }, fig2);
+const spark2 = []; for (let i = 0; i < 18; i++) spark2.push(el("circle", { r: 3, fill: "#eaffff", opacity: 0 }, O(2)));
+// 3: a soft halo where the finger presses
+const halo3 = el("circle", { fill: "url(#softGlow)" }, O(3));
+const r3 = [0, 1].map(() => el("circle", { fill: "none", stroke: "#e6fdff", "stroke-width": 3 }, O(3)));
+// 4: the tap
+const tapGlow = el("circle", { fill: "url(#ptGlow)", opacity: 0 }, O(4));
+const tapR = [0, 1, 2].map(() => el("circle", { fill: "none", stroke: "#fff", "stroke-width": 4, opacity: 0 }, O(4)));
+// 5: neck muscles on the profile drawing (sternocleidomastoid, levator scapulae, upper trapezius)
+const MUS = [{ o: [655, 770], i: [470, 1175], w: 46, b: -26 }, { o: [705, 800], i: [860, 1060], w: 40, b: 14 }, { o: [755, 820], i: [935, 1085], w: 56, b: 30 }];
+const musLayer = el("g", { style: "mix-blend-mode:multiply" }, O(5)), musGlow = el("g", {}, O(5));
+for (const m of MUS) { m.tight = el("path", { fill: "url(#musTight)" }, musLayer); m.calm = el("path", { fill: "url(#musCalm)" }, musLayer);
+  m.ten = [el("path", { fill: "#f4ece4" }, musLayer), el("path", { fill: "#f4ece4" }, musLayer)];
+  m.fib = []; for (let k = 0; k < 9; k++) m.fib.push(el("path", { fill: "none", "stroke-width": 1.6, "stroke-linecap": "round", stroke: "#5a0c12" }, musLayer));
+  m.hot = el("path", { fill: "#ff3b2b", filter: "url(#blur8)" }, musGlow); }
+const cheek5 = el("ellipse", { fill: "url(#softGlow)" }, O(5));
+const sig5 = el("path", { fill: "none", stroke: "#fff", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, filter: "url(#soft)", opacity: 0 }, O(5));
+const calm5 = el("ellipse", { fill: "url(#grnGlow)", opacity: 0 }, O(5));
+// 6: free-turning arc around the neck
+const arcBase = el("ellipse", { fill: "none", stroke: "#8ff0c8", "stroke-width": 4, "stroke-dasharray": "10 14" }, O(6));
+const arcDash = el("ellipse", { fill: "none", stroke: "#eafff6", "stroke-width": 11, "stroke-linecap": "round", pathLength: 1, filter: "url(#soft)" }, O(6));
+const glow6 = el("ellipse", { fill: "url(#grnGlow)" }, O(6));
+// dust in the clinic's sunlight
+let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MOTES = []; for (let i = 0; i < 46; i++) MOTES.push({ x: rnd() * 1080, y: rnd() * 1920, r: 2 + rnd() * 5, v: 6 + rnd() * 16, ph: rnd() * 6.28, a: .25 + rnd() * .5, e: el("circle", { fill: "url(#mote)", filter: "url(#blur3)" }, $("motes")) });
+
+function spindle(m, tight, t, map) {
+  const [ox, oy] = m.o, [ix, iy] = m.i, dx = ix - ox, dy = iy - oy, l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l;
+  const N = 24, L = [], R = [], ctr = [], swell = 1 + tight * .07 * Math.sin(t * 9 + m.o[0]);
+  for (let j = 0; j <= N; j++) { const u = j / N, bend = m.b * Math.sin(Math.PI * u) * (1 - .3 * (1 - tight));
+    const cx = ox + dx * u + nx * bend, cy = oy + dy * u + ny * bend, half = (m.w / 2) * (.16 + .84 * Math.pow(Math.sin(Math.PI * u), .7)) * swell * (1 + .12 * tight);
+    ctr.push([cx, cy, half]); L.push([cx + nx * half, cy + ny * half]); R.push([cx - nx * half, cy - ny * half]); }
+  const path = (pts) => "M" + pts.map((p) => { const q = map(p); return f2(q[0]) + " " + f2(q[1]); }).join(" L") + "Z";
+  return { body: path(L.concat(R.reverse())), ctr, nx, ny, path };
+}
+const setC = (e, p, r) => { e.setAttribute("cx", f2(p[0])); e.setAttribute("cy", f2(p[1])); if (r !== undefined) e.setAttribute("r", f2(r)); };
+const setE = (e, p, rx, ry) => { e.setAttribute("cx", f2(p[0])); e.setAttribute("cy", f2(p[1])); e.setAttribute("rx", f2(rx)); e.setAttribute("ry", f2(ry)); };
+
+/* ---------- captions ---------- */
+const wrap = (h) => h.replace(/>([^<>]+)</g, (m, s) => ">" + s.split(/(\s+)/).map((w) => !w || /^\s+$/.test(w) ? w : `<span class="w">${w}</span>`).join("") + "<");
+const CAPS = [
+  [0, 2.6, '<div class="big"><span class="red">צוואר תפוס?</span></div>', true],
+  [2.75, 5.45, '<div class="big">כל הגוף</div><div class="sub">ממופה על הלחי</div>'],
+  [5.5, 7.3, '<div class="big"><span class="gold">נקודת הצוואר</span></div><div class="sub">על הלחי</div>'],
+  [7.35, 9.6, '<div class="big">מחט דקה</div><div class="sub">בעדינות, דרך צינורית</div>'],
+  [9.75, 11.05, '<div class="big"><span class="red">השרירים תפוסים</span></div>'],
+  [11.1, 12.6, '<div class="big"><span class="grn">ומשתחררים</span></div>'],
+  [12.75, 14.75, '<div class="big">20–40 דקות</div><div class="sub">והצוואר חופשי</div>'],
+];
+const caps = CAPS.map(([a, b, h, now]) => { const d = document.createElement("div"); d.className = "cap"; d.innerHTML = `<div class="box">${wrap(h)}</div>`; $("caps").appendChild(d); return { a, b, now, d, w: [...d.querySelectorAll(".w")] }; });
+
+const gctx = $("grain").getContext("2d"), gimg = gctx.createImageData(540, 960);
+function grain(sd) { let s = sd * 9301 + 49297; for (let i = 0; i < gimg.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = (s >> 16) & 255; gimg.data[i] = gimg.data[i + 1] = gimg.data[i + 2] = v; gimg.data[i + 3] = 255; } gctx.putImageData(gimg, 0, 0); }
+
+function renderAt(t) {
+  window.__t = t;
+  const get = (n) => SCENES[n - 1];
+  gl.viewport(0, 0, 1080, 1920); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  if (window.READY) SCENES.filter((S) => fadeOf(S, t) > 0).forEach((S, i) => {
+    const tint = S.id === 1 ? [1 - .03 * Math.max(0, Math.sin(t * 13)), 1, 1 + .04 * Math.sin(t * 5)] : [1, 1, 1];
+    drawScene(S, t, i === 0 ? 1 : fadeOf(S, t), tint);
+  });
+  for (let n = 1; n <= 6; n++) O(n).setAttribute("opacity", fadeOf(get(n), t).toFixed(3));
+
+  { // 1
+    const S = get(1), B = S.bones(t), M = (p) => mapPt(S, t, p, B);
+    const n = M([480, 1585]), beat = .7 + .3 * Math.sin(t * 7), jolt = Math.max(0, 1 - Math.abs(t - 1.2) * 3);
+    setC(g1, n, (150 + 25 * Math.sin(t * 7)) * n[2]); g1.setAttribute("opacity", (beat * (1 + .6 * jolt)).toFixed(3));
+    rings1.forEach((r, i) => { const k = ((t + i * .45) % 1.35) / 1.35; setC(r, n, (30 + 230 * easeOut(k)) * n[2]); r.setAttribute("opacity", ((1 - k) * .8).toFixed(3)); });
+    const s = M([980, 1380]); setE(scr1, s, 520 * s[2], 420 * s[2]); scr1.setAttribute("opacity", (.35 + .12 * Math.sin(t * 6.3) + .08 * Math.sin(t * 17)).toFixed(3));
+  }
+  { // 2: the little body draws itself on the cheek
+    const S = get(2), B = S.bones(t), M = (p) => mapPt(S, t, p, B), C = [470, 690];
+    const P = (x, y) => M([C[0] + x, C[1] + y]);
+    const p = { hd: P(0, -118), nk: P(2, -88), sh1: P(-34, -74), sh2: P(36, -74), el1: P(-52, -30), el2: P(54, -30), h1: P(-58, 8), h2: P(60, 8), hip: P(0, 6), hp1: P(-18, 14), hp2: P(18, 14), kn1: P(-24, 62), kn2: P(24, 62), ft1: P(-28, 112), ft2: P(28, 112) };
+    const q = (a) => f2(a[0]) + " " + f2(a[1]);
+    figBody.setAttribute("d", `M${q(p.nk)} L${q(p.hip)} M${q(p.sh1)} L${q(p.sh2)} M${q(p.sh1)} L${q(p.el1)} L${q(p.h1)} M${q(p.sh2)} L${q(p.el2)} L${q(p.h2)} M${q(p.hp1)} L${q(p.hp2)} M${q(p.hp1)} L${q(p.kn1)} L${q(p.ft1)} M${q(p.hp2)} L${q(p.kn2)} L${q(p.ft2)}`);
+    setC(figHead, p.hd, 22 * p.hd[2]); setC(figHeadFill, p.hd, 22 * p.hd[2]);
+    figFill.setAttribute("d", figBody.getAttribute("d")); figFill.setAttribute("stroke-width", f2(24 * p.hd[2]));
+    figMass.setAttribute("opacity", (.5 * ease(seg(t, 3.2, 4.3))).toFixed(3));
+    figHead.setAttribute("stroke-dasharray", `${ease(seg(t, 2.9, 3.4)).toFixed(4)} 1`);
+    figBody.setAttribute("stroke-dasharray", `${ease(seg(t, 3.0, 4.2)).toFixed(4)} 1`);
+    fig2.setAttribute("opacity", ((.85 + .15 * Math.sin(t * 4)) * (1 - .25 * seg(t, 4.8, 5.4))).toFixed(3));
+    const ch = M(C); setE(cheek2, ch, 190 * ch[2], 230 * ch[2]); cheek2.setAttribute("opacity", (easeOut(seg(t, 2.8, 3.4)) * (.5 + .2 * Math.sin(t * 3))).toFixed(3));
+    spark2.forEach((s, i) => { const a = i / 18 * 6.283 + t * .8, rr = 150 + 40 * Math.sin(t * 2 + i); setC(s, M([C[0] + Math.cos(a) * rr * .8, C[1] + Math.sin(a) * rr]));
+      s.setAttribute("opacity", (seg(t, 3.4, 3.9) * (.3 + .5 * (.5 + .5 * Math.sin(t * 5 + i)))).toFixed(3)); });
+  }
+  { // 3: halo at the fingertip
+    const S = get(3), p = mapPt(S, t, [528, 628], S.bones(t));
+    setC(halo3, p, (95 + 10 * Math.sin(t * 4)) * p[2]);
+    r3.forEach((r, i) => { const k = (((t - 5.5 + i * .55) % 1.1) + 1.1) % 1.1 / 1.1; setC(r, p, (30 + 90 * k) * p[2]); r.setAttribute("opacity", ((1 - k) * .8).toFixed(3)); });
+  }
+  { // 4: the tap on the guide tube
+    const S = get(4), p = mapPt(S, t, [548, 1338], S.bones(t)), tp = seg(t, 8.15, 8.9);
+    setC(tapGlow, p, 70 * p[2]); tapGlow.setAttribute("opacity", (tp > 0 && tp < 1 ? Math.sin(Math.PI * tp) : 0).toFixed(3));
+    tapR.forEach((r, i) => { const k = seg(t, 8.15 + i * .18, 9.2 + i * .18); setC(r, p, (20 + 170 * easeOut(k)) * p[2]); r.setAttribute("opacity", (k > 0 && k < 1 ? (1 - k) * .9 : 0).toFixed(3)); });
+    $("flash").style.opacity = (tp > 0 && tp < .25 ? .22 * (1 - tp / .25) : 0).toFixed(3);
+  }
+  { // 5: muscles tighten, a signal comes from the cheek, they let go
+    const S = get(5), B = S.bones(t), M = (p) => mapPt(S, t, p, B);
+    const rel = ease(seg(t, 11.0, 12.0)), tight = 1 - rel, vis = win(t, 9.7, 12.75, .5, .2);
+    for (const m of MUS) { const Sp = spindle(m, tight, t, M);
+      for (const e of [m.tight, m.calm, m.hot]) e.setAttribute("d", Sp.body);
+      m.tight.setAttribute("opacity", (vis * .78 * tight).toFixed(3)); m.calm.setAttribute("opacity", (vis * .6 * rel).toFixed(3));
+      m.hot.setAttribute("opacity", (vis * tight * (.25 + .2 * Math.sin(t * 8))).toFixed(3));
+      const tend = (a, b) => { const p = [], q = []; for (let j = a; j <= b; j++) { const c = Sp.ctr[j]; p.push([c[0] + Sp.nx * c[2] * .9, c[1] + Sp.ny * c[2] * .9]); q.push([c[0] - Sp.nx * c[2] * .9, c[1] - Sp.ny * c[2] * .9]); } return Sp.path(p.concat(q.reverse())); };
+      m.ten[0].setAttribute("d", tend(0, 3)); m.ten[1].setAttribute("d", tend(21, 24)); m.ten.forEach((e) => e.setAttribute("opacity", (vis * .7).toFixed(3)));
+      m.fib.forEach((f, k) => { const off = (k / 8 - .5) * 1.6, jit = tight * 1.5 * Math.sin(t * 28 + k * 1.3);
+        const pts = Sp.ctr.slice(3, 22).map((c) => M([c[0] + Sp.nx * (c[2] * off * .55 + jit), c[1] + Sp.ny * (c[2] * off * .55 + jit)]));
+        f.setAttribute("d", "M" + pts.map((p) => f2(p[0]) + " " + f2(p[1])).join(" L")); f.setAttribute("opacity", (vis * (.35 + .25 * tight)).toFixed(3)); }); }
+    const ch = M([520, 700]); setE(cheek5, ch, 150 * ch[2], 170 * ch[2]); cheek5.setAttribute("opacity", (vis * (.55 + .25 * Math.sin(t * 5))).toFixed(3));
+    sig5.setAttribute("d", "M" + [[540, 720], [600, 840], [660, 920], [730, 990], [800, 1040]].map(M).map((p) => f2(p[0]) + " " + f2(p[1])).join(" L"));
+    const s = seg(t, 10.2, 11.1); sig5.setAttribute("stroke-dasharray", ".16 3"); sig5.setAttribute("stroke-dashoffset", (.16 - ease(s) * 1.16).toFixed(4)); sig5.setAttribute("opacity", s > 0 && s < 1 ? 1 : 0);
+    const cg = M([760, 940]); setE(calm5, cg, 230 * cg[2], 200 * cg[2]); calm5.setAttribute("opacity", (vis * rel * (.65 + .25 * Math.sin(t * 3))).toFixed(3));
+  }
+  { // 6: free turning
+    const S = get(6), B = S.bones(t), c = mapPt(S, t, [960, 1610], B), g = mapPt(S, t, [1010, 1720], B), v = win(t, 12.9, 14.85, .4, .2);
+    for (const e of [arcBase, arcDash]) setE(e, c, 360 * c[2], 78 * c[2]);
+    arcBase.setAttribute("opacity", (v * .6).toFixed(3)); arcDash.setAttribute("opacity", v.toFixed(3));
+    arcDash.setAttribute("stroke-dasharray", ".28 .72"); arcDash.setAttribute("stroke-dashoffset", f2(-(t - 12.9) * .45));
+    setE(glow6, g, 260 * g[2], 200 * g[2]); glow6.setAttribute("opacity", (v * (.7 + .3 * Math.sin(t * 3))).toFixed(3));
+  }
+  // dust in the clinic (scenes 2-6)
+  $("motes").setAttribute("opacity", Math.max(...[2, 3, 5, 6].map((n) => fadeOf(get(n), t)), fadeOf(get(4), t) * .6).toFixed(3));
+  for (const m of MOTES) { const y = ((m.y - t * m.v) % 1920 + 1920) % 1920, x = m.x + 22 * Math.sin(t * .5 + m.ph);
+    setC(m.e, [x, y], m.r); m.e.setAttribute("opacity", (m.a * (.5 + .5 * Math.sin(t * 1.4 + m.ph))).toFixed(3)); }
+
+  for (const C of caps) {
+    const o = C.now ? 1 - seg(t, C.b - .25, C.b) : win(t, C.a, C.b, .2, .25);
+    C.d.style.opacity = o.toFixed(3); C.d.style.display = o > 0 ? "" : "none";
+    if (o > 0) C.w.forEach((w, i) => { const k = C.now ? 1 : easeOut(seg(t, C.a + i * .06, C.a + i * .06 + .32)); w.style.opacity = k.toFixed(3); w.style.transform = `translateY(${((1 - k) * 30).toFixed(1)}px) scale(${(.88 + .12 * back(k)).toFixed(3)})`; });
+  }
+  const eo = easeOut(seg(t, 14.75, 15.15)), E = $("end");
+  E.style.opacity = eo.toFixed(3);
+  E.querySelector(".t1").style.transform = `translateY(${((1 - easeOut(seg(t, 14.85, 15.3))) * 30).toFixed(1)}px)`;
+  E.querySelector("img").style.transform = `scale(${(1 + .015 * Math.sin((t - 15) * 1.6) * seg(t, 15, 15.5)).toFixed(4)})`;
+  E.querySelector(".cta").style.opacity = easeOut(seg(t, 15.4, 15.8)).toFixed(3);
+  E.querySelector(".cta span").style.transform = `scale(${(1 + .035 * Math.sin((t - 15.8) * 5) * seg(t, 15.8, 16.1)).toFixed(4)})`;
+  grain(Math.floor(t * 30));
+}
+window.renderAt = renderAt; window.FILM_DUR = DUR;
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920), st = $("stage"); st.style.transform = `scale(${s})`; st.style.left = (innerWidth - 1080 * s) / 2 + "px"; }
+if (!/render/.test(location.search)) { addEventListener("resize", fit); fit(); const t0 = performance.now(); const loop = (n) => { renderAt(((n - t0) / 1000) % DUR); requestAnimationFrame(loop); }; requestAnimationFrame(loop); } else renderAt(0);
+</script>
+</body>
+</html>
