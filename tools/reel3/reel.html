@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צוואר תפוס – גיא-צ'י</title>
+<style>
+@font-face{font-family:Heebo;font-weight:400;src:url(../neck-film/fonts/heebo-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:700;src:url(../neck-film/fonts/heebo-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:900;src:url(../neck-film/fonts/heebo-hebrew-900-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400;src:url(../neck-film/fonts/heebo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022}
+@font-face{font-family:Heebo;font-weight:700;src:url(../neck-film/fonts/heebo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022}
+@font-face{font-family:Heebo;font-weight:900;src:url(../neck-film/fonts/heebo-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022}
+html,body{margin:0;background:#111;font-family:Heebo,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#000;transform-origin:0 0}
+svg.scene{position:absolute;inset:0;width:1080px;height:1920px;opacity:0}
+.cap{position:absolute;left:50px;right:50px;top:250px;text-align:center;opacity:0}
+.cap .box{display:inline-block;padding:20px 44px 26px;border-radius:40px;background:rgba(18,20,38,.58);box-shadow:0 14px 50px rgba(0,0,0,.28)}
+.cap .big{font-weight:900;font-size:92px;line-height:1.05;color:#fff;letter-spacing:-.5px}
+.cap .sub{font-weight:700;font-size:46px;line-height:1.25;color:#e9e6ff;margin-top:8px}
+.cap .w{display:inline-block;white-space:pre}
+.red{color:#ff8f7a}.grn{color:#8ff0c8}.gold{color:#ffd79a}
+#end{position:absolute;inset:0;background:#f4efe8;opacity:0}
+#end .t1{position:absolute;left:0;right:0;top:330px;text-align:center;font-weight:900;font-size:104px;color:#4a67b0;line-height:1.05}
+#end .t2{position:absolute;left:0;right:0;top:470px;text-align:center;font-weight:700;font-size:48px;color:#5d6f9c}
+#end img{position:absolute;left:10px;width:1060px;top:640px}
+#end .cta{position:absolute;left:0;right:0;top:1250px;text-align:center}
+#end .cta span{display:inline-block;font-weight:900;font-size:50px;color:#fff;background:#4a67b0;padding:22px 50px;border-radius:999px}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.lbl{font-family:Heebo,sans-serif;font-weight:700;paint-order:stroke;stroke:rgba(20,16,40,.75);stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg class="scene" id="sc1" viewBox="0 0 1080 1920"><g class="cam"><image href="assets/s1-pain-night.jpg" width="1536" height="2750"/>
+  <g id="pain1"></g></g></svg>
+<svg class="scene" id="sc2" viewBox="0 0 1080 1920"><g class="cam"><image href="assets/s2-profile.png" width="941" height="1672"/>
+  <g id="mapG"></g><g id="musG"></g></g></svg>
+<svg class="scene" id="sc3" viewBox="0 0 1080 1920"><g class="cam"><image href="assets/s3-palpation.png" width="941" height="1672"/>
+  <g id="pt3"></g></g></svg>
+<svg class="scene" id="sc4" viewBox="0 0 1080 1920"><g class="cam"><image href="assets/s4-tube.jpg" width="1536" height="2750"/>
+  <g id="tap4"></g></g></svg>
+<svg class="scene" id="sc6" viewBox="0 0 1080 1920"><g class="cam"><image href="assets/s6-smile.jpg" width="1536" height="2752"/>
+  <g id="ring6"></g></g></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <radialGradient id="redGlow"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".85"/><stop offset=".5" stop-color="#ff3b2b" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b2b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ptGlow"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#9ff7ff" stop-opacity=".85"/><stop offset="1" stop-color="#7fe8ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="grnGlow"><stop offset="0" stop-color="#9dffd8" stop-opacity=".8"/><stop offset=".5" stop-color="#4fe0b0" stop-opacity=".3"/><stop offset="1" stop-color="#4fe0b0" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="musTight" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ff6b57"/><stop offset=".7" stop-color="#c62a2a"/><stop offset="1" stop-color="#7a1018"/></radialGradient>
+  <radialGradient id="musCalm" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#f4a99a"/><stop offset=".7" stop-color="#d86f66"/><stop offset="1" stop-color="#a5474a"/></radialGradient>
+  <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs></svg>
+<canvas id="grain" width="540" height="960"></canvas>
+<div id="caps"></div>
+<div id="end">
+  <div class="t1">צוואר תפוס?</div>
+  <div class="t2">דיקור הלחי יכול לעזור</div>
+  <img src="assets/logo-card.jpg" alt="">
+  <div class="cta"><span>קבעו תור: 052-6142500</span></div>
+</div>
+<div id="flash"></div>
+</div>
+<script>
+"use strict";
+const DUR = 17;
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+const back = (k) => { const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const win = (t, a, b, fi = .3, fo = .3) => Math.min(easeOut(seg(t, a, a + fi)), 1 - seg(t, b - fo, b));
+const f2 = (x) => x.toFixed(2);
+
+/* scenes: [id, start, end, camera keys [t, cx, cy, zoom]] ; zoom 1 = image width fills 1080 */
+const SC = {
+  sc1: { a: 0, b: 2.75, w: 1536, keys: [[0, 760, 1610, 1.22], [2.75, 560, 1580, 1.62]] },
+  sc2: { a: 2.55, b: 5.55, w: 941, keys: [[2.55, 470, 760, 1.42], [5.55, 520, 720, 1.62]] },
+  sc3: { a: 5.35, b: 7.35, w: 941, keys: [[5.35, 520, 720, 1.62], [7.35, 560, 680, 1.95]] },
+  sc4: { a: 7.15, b: 9.75, w: 1536, keys: [[7.15, 620, 1450, 1.5], [9.75, 560, 1380, 1.9]] },
+  sc2b:{ a: 9.55, b: 12.75, w: 941, keys: [[9.55, 515, 900, 1.12], [12.75, 555, 900, 1.24]] },
+  sc6: { a: 12.55, b: 14.85, w: 1536, keys: [[12.55, 720, 1330, 1.12], [14.85, 700, 1250, 1.28]] },
+};
+function camOf(s, t) {
+  const k = s.keys, e = ease(seg(t, k[0][0], k[1][0]));
+  const z = lerp(k[0][3], k[1][3], e), sc = 1080 / s.w * z;
+  const cx = lerp(k[0][1], k[1][1], e), cy = lerp(k[0][2], k[1][2], e);
+  return { sc, tx: 540 - cx * sc, ty: 960 - cy * sc };
+}
+
+/* ---- scene 1: pain glow at the neck (image px) ---- */
+const NECK1 = [478, 1585];
+const p1 = $("pain1");
+const g1 = el("circle", { cx: NECK1[0], cy: NECK1[1], r: 150, fill: "url(#redGlow)" }, p1);
+const rings1 = [0, 1, 2].map(() => el("circle", { cx: NECK1[0], cy: NECK1[1], r: 20, fill: "none", stroke: "#ff7a5c", "stroke-width": 5 }, p1));
+
+/* ---- scene 2: the map on the cheek. Atlas (head-model.jpg px) -> this drawing: similarity fitted on tragus and lateral canthus ---- */
+const T2 = (p) => [615 + 1.13 * (p[0] - 636), 655 + 1.13 * (p[1] - 432)];
+const CA = { 1:[551,339], 2:[547,421], 3:[538.5,481], 4:[530,541], 5:[621,390], 6:[614,438], 7:[598.6,495.2], 8:[583.2,552.4],
+  9:[519,404], 10:[446,400], 11:[375,481], 12:[348,502], 13:[562.4,536.8], 14:[474,579], 15:[387.3,586.3], 16:[356,590] };
+const P = {}; for (const k in CA) P[k] = T2(CA[k]);
+const mapG = $("mapG");
+const chain = (ids) => "M" + ids.map((i) => f2(P[i][0]) + " " + f2(P[i][1])).join(" L");
+const lines = [
+  el("path", { d: chain([1, 5, 6, 7, 8]), fill: "none", stroke: "#bdf8ff", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, filter: "url(#soft)" }, mapG),
+  el("path", { d: chain([5, 9, 10, 11, 12]), fill: "none", stroke: "#bdf8ff", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, filter: "url(#soft)" }, mapG),
+  el("path", { d: chain([8, 13, 14, 15, 16]), fill: "none", stroke: "#bdf8ff", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, filter: "url(#soft)" }, mapG),
+];
+const headC = el("circle", { cx: P[1][0], cy: P[1][1] - 14, r: 20, fill: "rgba(189,248,255,.18)", stroke: "#bdf8ff", "stroke-width": 4, pathLength: 1, filter: "url(#soft)" }, mapG);
+const dots = [];
+for (let i = 1; i <= 16; i++) { const g = el("g", { opacity: 0 }, mapG);
+  el("circle", { cx: P[i][0], cy: P[i][1], r: 16, fill: "url(#ptGlow)" }, g); el("circle", { cx: P[i][0], cy: P[i][1], r: 5, fill: "#fff" }, g); dots.push(g); }
+const LB = [["ראש", P[1][0], P[1][1] - 46], ["צוואר", P[5][0] + 6, P[5][1] - 24], ["יד", P[11][0] + 10, P[11][1] - 24], ["רגל", P[15][0] + 20, P[15][1] + 42]];
+const lbls = LB.map(([s, x, y]) => { const t = el("text", { x, y, class: "lbl", "font-size": 26, "text-anchor": "middle", fill: "#fff", "stroke-width": 6, opacity: 0 }, mapG); t.textContent = s; return t; });
+const ca5 = el("g", { opacity: 0 }, mapG);
+el("circle", { cx: P[5][0], cy: P[5][1], r: 34, fill: "url(#ptGlow)" }, ca5);
+const ca5r = el("circle", { cx: P[5][0], cy: P[5][1], r: 14, fill: "none", stroke: "#e6fdff", "stroke-width": 3 }, ca5);
+
+/* ---- muscles of the neck on the same drawing ---- */
+const musG = $("musG");
+const MUS = [ // origin, insertion, width, bulge
+  { o: [655, 770], i: [470, 1175], w: 46, b: -26 },  // sternocleidomastoid
+  { o: [705, 800], i: [860, 1060], w: 40, b: 14 },   // levator scapulae / splenius
+  { o: [755, 820], i: [935, 1085], w: 56, b: 30 },   // upper trapezius
+];
+const shade = el("path", { d: "M600 760 C 640 900 560 1050 430 1190 L 941 1190 L 941 800 C 860 820 760 800 700 760 Z", fill: "#2a0f18", opacity: 0, filter: "url(#blur8)" }, musG);
+const musLayer = el("g", { style: "mix-blend-mode:multiply" }, musG);
+const musGlow = el("g", {}, musG);
+for (const m of MUS) {
+  m.tight = el("path", { fill: "url(#musTight)" }, musLayer); m.calm = el("path", { fill: "url(#musCalm)" }, musLayer);
+  m.ten = [el("path", { fill: "#f4ece4" }, musLayer), el("path", { fill: "#f4ece4" }, musLayer)];
+  m.fib = []; for (let k = 0; k < 9; k++) m.fib.push(el("path", { fill: "none", "stroke-width": 1.6, "stroke-linecap": "round", stroke: "#5a0c12" }, musLayer));
+  m.hot = el("path", { fill: "#ff3b2b", filter: "url(#blur8)" }, musGlow);
+}
+const sig = el("path", { d: `M${f2(P[5][0])} ${f2(P[5][1])} C 640 680 650 760 680 860 S 760 1000 800 1040`, fill: "none", stroke: "#fff", "stroke-width": 9, "stroke-linecap": "round", pathLength: 1, filter: "url(#soft)", opacity: 0 }, musG);
+const ca5b = el("g", { opacity: 0 }, musG);
+el("circle", { cx: P[5][0], cy: P[5][1], r: 30, fill: "url(#ptGlow)" }, ca5b);
+el("line", { x1: P[5][0], y1: P[5][1], x2: P[5][0] - 26, y2: P[5][1] - 70, stroke: "#e9eef2", "stroke-width": 2.4 }, ca5b);
+el("rect", { x: P[5][0] - 34, y: P[5][1] - 100, width: 8, height: 34, rx: 2, fill: "#d9a15a", transform: `rotate(-20 ${P[5][0] - 30} ${P[5][1] - 83})` }, ca5b);
+const calm = el("ellipse", { cx: 760, cy: 940, rx: 230, ry: 200, fill: "url(#grnGlow)", opacity: 0 }, musG);
+
+/* ---- scene 3: CA-5 on the palpation drawing (same framing as scene 2) ---- */
+const pt3 = $("pt3");
+el("circle", { cx: P[5][0], cy: P[5][1], r: 40, fill: "url(#ptGlow)" }, pt3);
+const r3 = [0, 1].map(() => el("circle", { cx: P[5][0], cy: P[5][1], r: 14, fill: "none", stroke: "#e6fdff", "stroke-width": 3 }, pt3));
+
+/* ---- scene 4: the tap on the guide tube ---- */
+const TIP4 = [548, 1338];
+const tap4 = $("tap4");
+const tapGlow = el("circle", { cx: TIP4[0], cy: TIP4[1], r: 70, fill: "url(#ptGlow)", opacity: 0 }, tap4);
+const tapR = [0, 1, 2].map(() => el("circle", { cx: TIP4[0], cy: TIP4[1], r: 20, fill: "none", stroke: "#fff", "stroke-width": 4, opacity: 0 }, tap4));
+
+/* ---- scene 6: free turning arc around the neck ---- */
+const ring6 = $("ring6");
+const arcBase = el("ellipse", { cx: 960, cy: 1610, rx: 360, ry: 78, fill: "none", stroke: "#8ff0c8", "stroke-width": 4, "stroke-dasharray": "10 14", opacity: 0 }, ring6);
+const arcDash = el("ellipse", { cx: 960, cy: 1610, rx: 360, ry: 78, fill: "none", stroke: "#eafff6", "stroke-width": 11, "stroke-linecap": "round", pathLength: 1, filter: "url(#soft)", opacity: 0 }, ring6);
+const glow6 = el("ellipse", { cx: 1010, cy: 1720, rx: 260, ry: 200, fill: "url(#grnGlow)", opacity: 0 }, ring6);
+
+/* ---- captions ---- */
+const wrap = (h) => h.replace(/>([^<>]+)</g, (m, s) => ">" + s.split(/(\s+)/).map((w) => !w || /^\s+$/.test(w) ? w : `<span class="w">${w}</span>`).join("") + "<");
+const CAPS = [
+  [0, 2.6, '<div class="big"><span class="red">צוואר תפוס?</span></div>', true],
+  [2.75, 5.45, '<div class="big">כל הגוף</div><div class="sub">ממופה על הלחי</div>'],
+  [5.5, 7.3, '<div class="big"><span class="gold">נקודת הצוואר</span></div><div class="sub">ממש לפני האוזן</div>'],
+  [7.35, 9.6, '<div class="big">מחט דקה</div><div class="sub">בעדינות, דרך צינורית</div>'],
+  [9.75, 11.05, '<div class="big"><span class="red">השרירים תפוסים</span></div>'],
+  [11.1, 12.6, '<div class="big"><span class="grn">ומשתחררים</span></div>'],
+  [12.75, 14.75, '<div class="big">20–40 דקות</div><div class="sub">והצוואר חופשי</div>'],
+];
+const caps = CAPS.map(([a, b, h, now]) => { const d = document.createElement("div"); d.className = "cap"; d.innerHTML = `<div class="box">${wrap(h)}</div>`; $("caps").appendChild(d); return { a, b, now, d, w: [...d.querySelectorAll(".w")] }; });
+
+/* ---- film grain (seeded, changes every frame) ---- */
+const gctx = $("grain").getContext("2d"), gimg = gctx.createImageData(540, 960);
+function grain(seed) { let s = seed * 9301 + 49297; for (let i = 0; i < gimg.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = (s >> 16) & 255; gimg.data[i] = gimg.data[i + 1] = gimg.data[i + 2] = v; gimg.data[i + 3] = 255; } gctx.putImageData(gimg, 0, 0); }
+
+function spindle(m, t, tight) {
+  // a muscle belly: wide in the middle, narrowing to tendons at both ends, gently curved
+  const [ox, oy] = m.o, [ix, iy] = m.i, dx = ix - ox, dy = iy - oy, l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l;
+  const N = 24, L = [], R = [], ctr = [];
+  const breathe = 1 + tight * .07 * Math.sin(t * 9 + m.o[0]);
+  for (let j = 0; j <= N; j++) {
+    const u = j / N, bend = m.b * Math.sin(Math.PI * u) * (1 - .3 * (1 - tight));
+    const cx = ox + dx * u + nx * bend, cy = oy + dy * u + ny * bend;
+    const half = (m.w / 2) * (.16 + .84 * Math.pow(Math.sin(Math.PI * u), .7)) * breathe * (1 + .12 * tight);
+    ctr.push([cx, cy, half]); L.push([cx + nx * half, cy + ny * half]); R.push([cx - nx * half, cy - ny * half]);
+  }
+  const path = (pts) => "M" + pts.map((p) => f2(p[0]) + " " + f2(p[1])).join(" L") + "Z";
+  return { body: path(L.concat(R.reverse())), ctr, nx, ny, path };
+}
+function muscles(t) {
+  const relax = ease(seg(t, 11.0, 12.0)), tight = 1 - relax;
+  const vis = win(t, 9.7, 12.75, .5, .2);
+  for (const m of MUS) {
+    const S = spindle(m, t, tight);
+    m.tight.setAttribute("d", S.body); m.calm.setAttribute("d", S.body); m.hot.setAttribute("d", S.body);
+    m.tight.setAttribute("opacity", (vis * .78 * tight).toFixed(3)); m.calm.setAttribute("opacity", (vis * .6 * relax).toFixed(3));
+    m.hot.setAttribute("opacity", (vis * tight * (.25 + .2 * Math.sin(t * 8))).toFixed(3));
+    // tendons at both ends
+    const tend = (a, b) => { const p = [], q = []; for (let j = a; j <= b; j++) { const c = S.ctr[j]; p.push([c[0] + S.nx * c[2] * .9, c[1] + S.ny * c[2] * .9]); q.push([c[0] - S.nx * c[2] * .9, c[1] - S.ny * c[2] * .9]); } return S.path(p.concat(q.reverse())); };
+    m.ten[0].setAttribute("d", tend(0, 3)); m.ten[1].setAttribute("d", tend(21, 24));
+    m.ten.forEach((e) => e.setAttribute("opacity", (vis * .7).toFixed(3)));
+    m.fib.forEach((f, k) => {
+      const off = (k / 8 - .5) * 1.6, jit = tight * 1.5 * Math.sin(t * 28 + k * 1.3);
+      const pts = S.ctr.slice(3, 22).map((c) => [c[0] + S.nx * (c[2] * off * .55 + jit), c[1] + S.ny * (c[2] * off * .55 + jit)]);
+      f.setAttribute("d", "M" + pts.map((p) => f2(p[0]) + " " + f2(p[1])).join(" L"));
+      f.setAttribute("opacity", (vis * (.35 + .25 * tight)).toFixed(3));
+    });
+  }
+  shade.setAttribute("opacity", (vis * .25).toFixed(3));
+  const s = seg(t, 10.2, 11.1);
+  sig.setAttribute("stroke-dasharray", ".16 3"); sig.setAttribute("stroke-dashoffset", (.16 - ease(s) * 1.16).toFixed(4)); sig.setAttribute("opacity", s > 0 && s < 1 ? 1 : 0);
+  ca5b.setAttribute("opacity", vis.toFixed(3));
+  calm.setAttribute("opacity", (vis * relax * (.65 + .25 * Math.sin(t * 3))).toFixed(3));
+}
+
+function renderAt(t) {
+  // scenes: crossfade where they overlap; scene 2 is shown twice (map, then muscles)
+  const show = (id, s, op) => { const e = $(id); e.style.opacity = op.toFixed(3); if (op > 0) { const c = camOf(s, t); e.querySelector(".cam").setAttribute("transform", `translate(${f2(c.tx)} ${f2(c.ty)}) scale(${c.sc.toFixed(5)})`); } };
+  const fade = (s) => Math.min(seg(t, s.a, s.a + .2), 1 - seg(t, s.b - .2, s.b));
+  show("sc1", SC.sc1, t < SC.sc1.b ? (t < .2 ? 1 : fade(SC.sc1)) : 0);
+  const in2 = t >= SC.sc2.a && t < SC.sc2.b, in2b = t >= SC.sc2b.a && t < SC.sc2b.b;
+  show("sc2", in2 ? SC.sc2 : SC.sc2b, in2 ? fade(SC.sc2) : in2b ? fade(SC.sc2b) : 0);
+  show("sc3", SC.sc3, t >= SC.sc3.a && t < SC.sc3.b ? fade(SC.sc3) : 0);
+  show("sc4", SC.sc4, t >= SC.sc4.a && t < SC.sc4.b ? fade(SC.sc4) : 0);
+  show("sc6", SC.sc6, t >= SC.sc6.a && t < SC.sc6.b ? fade(SC.sc6) : 0);
+
+  // scene 1: throbbing neck + jolt
+  const beat = .7 + .3 * Math.sin(t * 7);
+  g1.setAttribute("opacity", (beat * (1 + .6 * Math.max(0, 1 - Math.abs(t - 1.2) * 3))).toFixed(3));
+  g1.setAttribute("r", (150 + 25 * Math.sin(t * 7)).toFixed(1));
+  rings1.forEach((r, i) => { const k = ((t + i * .45) % 1.35) / 1.35; r.setAttribute("r", (30 + 230 * easeOut(k)).toFixed(1)); r.setAttribute("opacity", ((1 - k) * .8).toFixed(3)); });
+  const jolt = seg(t, 1.15, 1.6); const sh = jolt > 0 && jolt < 1 ? 14 * (1 - jolt) * Math.sin(jolt * 55) : 0;
+  $("sc1").style.transform = `translate(${f2(sh)}px, ${f2(sh * .6)}px)`;
+
+  // scene 2: the map draws itself, points pop, labels
+  const mapVis = in2 ? 1 : 0;
+  mapG.setAttribute("opacity", mapVis);
+  headC.setAttribute("stroke-dasharray", `${ease(seg(t, 2.9, 3.3)).toFixed(4)} 1`);
+  lines.forEach((l, i) => l.setAttribute("stroke-dasharray", `${ease(seg(t, 3.1 + i * .3, 3.7 + i * .3)).toFixed(4)} 1`));
+  dots.forEach((d, i) => { const k = seg(t, 3.2 + i * .09, 3.45 + i * .09); d.setAttribute("opacity", easeOut(k).toFixed(3)); d.setAttribute("transform", `translate(${f2(P[i + 1][0])} ${f2(P[i + 1][1])}) scale(${f2(k > 0 ? back(k) : 0)}) translate(${f2(-P[i + 1][0])} ${f2(-P[i + 1][1])})`); });
+  lbls.forEach((l, i) => l.setAttribute("opacity", easeOut(seg(t, 4.3 + i * .1, 4.6 + i * .1)).toFixed(3)));
+  const c5 = easeOut(seg(t, 4.8, 5.1)); ca5.setAttribute("opacity", c5.toFixed(3));
+  const rp = (((t - 4.8) % 1.0) + 1) % 1.0; ca5r.setAttribute("r", (12 + 40 * rp).toFixed(1)); ca5r.setAttribute("opacity", (1 - rp).toFixed(3));
+  muscles(t);
+  $("musG").setAttribute("opacity", in2b ? 1 : 0);
+
+  // scene 3: pulsing point
+  r3.forEach((r, i) => { const k = (((t - 5.4 + i * .5) % 1.0) + 1) % 1.0; r.setAttribute("r", (14 + 50 * k).toFixed(1)); r.setAttribute("opacity", (1 - k).toFixed(3)); });
+
+  // scene 4: tap
+  const tp = seg(t, 8.15, 8.9);
+  tapGlow.setAttribute("opacity", (tp > 0 && tp < 1 ? Math.sin(Math.PI * tp) : 0).toFixed(3));
+  tapR.forEach((r, i) => { const k = seg(t, 8.15 + i * .18, 9.2 + i * .18); r.setAttribute("r", (20 + 170 * easeOut(k)).toFixed(1)); r.setAttribute("opacity", (k > 0 && k < 1 ? (1 - k) * .9 : 0).toFixed(3)); });
+  $("flash").style.opacity = (tp > 0 && tp < .25 ? .25 * (1 - tp / .25) : 0).toFixed(3);
+
+  // scene 6: free turning arc
+  const v6 = win(t, 12.9, 14.85, .4, .2);
+  arcBase.setAttribute("opacity", (v6 * .6).toFixed(3)); arcDash.setAttribute("opacity", v6.toFixed(3));
+  arcDash.setAttribute("stroke-dasharray", ".28 .72"); arcDash.setAttribute("stroke-dashoffset", f2(-(t - 12.9) * .45));
+  glow6.setAttribute("opacity", (v6 * (.7 + .3 * Math.sin(t * 3))).toFixed(3));
+
+  // captions
+  for (const C of caps) {
+    const o = C.now ? 1 - seg(t, C.b - .25, C.b) : win(t, C.a, C.b, .2, .25);
+    C.d.style.opacity = o.toFixed(3); C.d.style.display = o > 0 ? "" : "none";
+    if (o > 0) C.w.forEach((w, i) => { const k = C.now ? 1 : easeOut(seg(t, C.a + i * .06, C.a + i * .06 + .32)); w.style.opacity = k.toFixed(3); w.style.transform = `translateY(${((1 - k) * 30).toFixed(1)}px) scale(${(.88 + .12 * back(k)).toFixed(3)})`; });
+  }
+  // end card
+  const eo = easeOut(seg(t, 14.75, 15.15));
+  $("end").style.opacity = eo.toFixed(3);
+  $("end").querySelector(".t1").style.transform = `translateY(${((1 - easeOut(seg(t, 14.85, 15.3))) * 30).toFixed(1)}px)`;
+  $("end").querySelector(".cta").style.opacity = easeOut(seg(t, 15.4, 15.8)).toFixed(3);
+  grain(Math.floor(t * 30));
+}
+window.renderAt = renderAt; window.FILM_DUR = DUR;
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920); const st = $("stage"); st.style.transform = `scale(${s})`; st.style.left = (innerWidth - 1080 * s) / 2 + "px"; }
+if (!/render/.test(location.search)) { addEventListener("resize", fit); fit(); const t0 = performance.now(); const loop = (n) => { renderAt(((n - t0) / 1000) % DUR); requestAnimationFrame(loop); }; requestAnimationFrame(loop); } else renderAt(0);
+</script>
+</body>
+</html>
